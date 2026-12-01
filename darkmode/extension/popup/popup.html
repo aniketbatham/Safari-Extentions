@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode by TEAM X</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="" class="brand-icon" width="24" height="24">
+        <div>
+          <h1 class="brand-title">Dark Mode</h1>
+          <p class="brand-sub">by TEAM X</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause Nocturne everywhere">
+        <input type="checkbox" id="globalEnabled" aria-label="Enable Nocturne globally">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="site-card" aria-label="Current website controls">
+      <div class="site-meta">
+        <span class="site-host" id="siteHost">Loading...</span>
+        <span class="status-pill" id="statusPill">—</span>
+      </div>
+      <div class="segmented" role="group" aria-label="Per-site override">
+        <button type="button" class="seg-btn" data-override="auto">Auto</button>
+        <button type="button" class="seg-btn" data-override="on">Force On</button>
+        <button type="button" class="seg-btn" data-override="off">Off</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Theme Style</div>
+      <div class="segmented" role="group" aria-label="Dark mode style">
+        <button type="button" class="seg-btn" data-mode="smart-invert">Smart Dark</button>
+        <button type="button" class="seg-btn" data-mode="dim">Warm Dim</button>
+      </div>
+    </section>
+
+    <section class="section sliders">
+      <div class="control-row">
+        <div class="control-head">
+          <label for="brightness">Brightness</label>
+          <span class="value-readout" id="brightnessValue">95%</span>
+        </div>
+        <input type="range" id="brightness" min="60" max="115" step="1" value="95">
+      </div>
+
+      <div class="control-row">
+        <div class="control-head">
+          <label for="contrast">Contrast</label>
+          <span class="value-readout" id="contrastValue">100%</span>
+        </div>
+        <input type="range" id="contrast" min="75" max="130" step="1" value="100">
+      </div>
+
+      <div class="control-row">
+        <div class="control-head">
+          <label for="sepia">Warmth</label>
+          <span class="value-readout" id="sepiaValue">0%</span>
+        </div>
+        <input type="range" id="sepia" min="0" max="50" step="1" value="0">
+      </div>
+    </section>
+
+    <section class="section toggle-row">
+      <div class="toggle-text">
+        <span class="toggle-title">Skip already-dark sites</span>
+        <span class="toggle-desc">Avoid inverting pages with native dark themes</span>
+      </div>
+      <label class="switch switch-sm">
+        <input type="checkbox" id="skipDarkSites" aria-label="Skip already-dark sites">
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <footer class="footer">
+      <button type="button" class="share-btn" id="shareBtn">Share Extensions</button>
+      <button type="button" class="reset-btn" id="resetBtn">Reset defaults</button>
+    </footer>
+  </main>
+
+  <script src="../shared/darkmode-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

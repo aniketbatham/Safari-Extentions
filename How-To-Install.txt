@@ -1,0 +1,21 @@
+TEAM X Safari Extensions (AdBlock + Dark Mode)
+===============================================
+
+Included:
+1. AdBlock by TEAM X.app   — Blocks YouTube, Spotify Web Player (open.spotify.com), trackers, and web ads
+2. Dark Mode by TEAM X.app — Smart dark mode for Safari websites
+
+How to Install on Your Mac:
+1. Unzip this folder and move both .app files into your Applications folder.
+2. Allow macOS Gatekeeper (because these apps are community-built, not Apple-notarized):
+   - Option A (System Settings): Try opening each app once -> click "Done" -> open
+     System Settings > Privacy & Security -> scroll to Security -> click "Open Anyway".
+   - Option B (Fastest, 1 Terminal command for both apps):
+     Open Terminal and run (replace path if not in Downloads):
+     xattr -cr /Applications/"AdBlock by TEAM X.app" /Applications/"Dark Mode by TEAM X.app"
+     Then open both apps normally.
+3. In Safari:
+   - Open Safari > Settings > Advanced and check "Show features for web developers".
+   - In the menu bar, click Develop > Allow Unsigned Extensions (enter your Mac password).
+4. Open Safari > Settings > Extensions, check both "AdBlock by TEAM X" and "Dark Mode by TEAM X",
+   and set Website Access to "Always Allow on Every Website".

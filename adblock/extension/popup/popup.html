@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdBlock by TEAM X</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="" class="brand-icon" width="26" height="26">
+        <div>
+          <h1 class="brand-title">AdBlock</h1>
+          <p class="brand-sub">by TEAM X</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause AdBlock everywhere">
+        <input type="checkbox" id="globalEnabled" aria-label="Enable AdBlock globally">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-grid" aria-label="Blocked statistics">
+      <div class="stat-box">
+        <span class="stat-value" id="pageBlocked">0</span>
+        <span class="stat-label">On this page</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value" id="totalBlocked">0</span>
+        <span class="stat-label">Total blocked</span>
+      </div>
+    </section>
+
+    <section class="site-card" aria-label="Current website status">
+      <div class="site-meta">
+        <span class="site-host" id="siteHost">Loading...</span>
+        <span class="status-pill" id="statusPill">Protected</span>
+      </div>
+      <button type="button" class="site-btn" id="siteToggleBtn">Pause on this site</button>
+    </section>
+
+    <section class="toggles-card">
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">YouTube Ad Blocker</span>
+          <span class="toggle-desc">Strip player ads &amp; auto-skip</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="blockYouTubeAds" aria-label="YouTube Ad Blocker">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Spotify Ad Blocker</span>
+          <span class="toggle-desc">Block &amp; skip ads on open.spotify.com</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="blockSpotifyAds" aria-label="Spotify Ad Blocker">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Block Trackers</span>
+          <span class="toggle-desc">Stop analytics &amp; ad pixels</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="blockTrackers" aria-label="Block Trackers">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Hide Ad Containers</span>
+          <span class="toggle-desc">Collapse leftover ad banners</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="cosmeticFiltering" aria-label="Hide Ad Containers">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="update-banner" id="updateBanner" hidden>
+      <div class="update-text">
+        <strong id="updateTitle">Update available</strong>
+        <span id="updateNotes">New rules &amp; fixes ready</span>
+      </div>
+      <button type="button" class="update-dl-btn" id="downloadUpdateBtn">Get Update</button>
+    </section>
+
+    <section class="custom-card" aria-label="Custom domain blocklist">
+      <div class="custom-row">
+        <input type="text" id="customDomainInput" class="domain-input" placeholder="Block domain (e.g. ads.site.com)">
+        <button type="button" id="addCustomDomainBtn" class="add-btn">Block</button>
+      </div>
+      <div class="chip-list" id="customDomainList"></div>
+    </section>
+
+    <section class="custom-card" aria-label="Auto-updates">
+      <div class="custom-row">
+        <input type="text" id="feedUrlInput" class="domain-input" placeholder="Update feed URL (GitHub/Vercel)">
+        <button type="button" id="checkUpdateBtn" class="add-btn">Update</button>
+      </div>
+      <div class="update-meta" id="updateMeta">v1.2.0 • Auto-updates via GitHub</div>
+    </section>
+
+    <footer class="footer">
+      <button type="button" class="share-btn" id="shareBtn">Share Extensions</button>
+      <span class="footer-note" id="shareFeedback">160+ Network Rules</span>
+    </footer>
+  </main>
+
+  <script src="../shared/adblock-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
