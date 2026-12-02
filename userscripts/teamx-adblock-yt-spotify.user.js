@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.2.0
+// @version      1.2.1
 // @description  Blocks & skips ads on YouTube, Spotify Web Player (open.spotify.com), and common ad containers across the web via Safari Userscripts.
 // @author       TEAM X
-// @match        *://*/*
+// @match        https://*/*
+// @match        http://*/*
 // @run-at       document-start
 // @grant        none
+// @inject-into  page
 // @updateURL    https://raw.githubusercontent.com/aniketbatham/Safari-Extentions/main/userscripts/teamx-adblock-yt-spotify.user.js
 // @downloadURL  https://raw.githubusercontent.com/aniketbatham/Safari-Extentions/main/userscripts/teamx-adblock-yt-spotify.user.js
 // ==/UserScript==
@@ -18,7 +20,6 @@
   const isYouTube = host === 'youtube.com' || host.endsWith('.youtube.com');
   const isSpotify = host === 'open.spotify.com';
 
-  // 1. General cosmetic ad hiding
   const GENERAL_CSS = [
     'ins.adsbygoogle,',
     'iframe[src*="doubleclick.net"],',
@@ -42,11 +43,24 @@
   ].join('\n');
 
   function injectCss(id, cssText) {
-    if (document.getElementById(id)) return;
-    const style = document.createElement('style');
-    style.id = id;
-    style.textContent = cssText;
-    (document.documentElement || document.head || document).appendChild(style);
+    const attach = () => {
+      try {
+        if (document.getElementById(id)) return true;
+        const target = document.head || document.documentElement;
+        if (!target) return false;
+        const style = document.createElement('style');
+        style.id = id;
+        style.textContent = cssText;
+        target.appendChild(style);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    if (!attach()) {
+      document.addEventListener('DOMContentLoaded', attach, { once: true });
+      setTimeout(attach, 50);
+    }
   }
 
   injectCss('teamx-us-cosmetic', GENERAL_CSS);

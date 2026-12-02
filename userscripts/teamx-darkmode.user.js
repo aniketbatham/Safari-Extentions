@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         Dark Mode by TEAM X
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.1.0
+// @version      1.1.1
 // @description  Smart dark mode for Safari (via Userscripts) that skips already-dark websites and keeps photos/videos natural. Press Cmd+Shift+L (or Alt+Shift+D) to toggle per site.
 // @author       TEAM X
-// @match        *://*/*
+// @match        https://*/*
+// @match        http://*/*
 // @run-at       document-start
 // @grant        none
 // @updateURL    https://raw.githubusercontent.com/aniketbatham/Safari-Extentions/main/userscripts/teamx-darkmode.user.js
@@ -118,10 +119,12 @@
     }
 
     if (!existing) {
+      const target = document.head || document.documentElement;
+      if (!target) return;
       const style = document.createElement('style');
       style.id = STYLE_ID;
       style.textContent = CSS_TEXT;
-      (document.documentElement || document.head || document).appendChild(style);
+      target.appendChild(style);
     }
   }
 
@@ -130,6 +133,7 @@
   } else {
     apply();
   }
+  setTimeout(apply, 100);
   window.addEventListener('load', () => setTimeout(apply, 150), { once: true });
   document.addEventListener('fullscreenchange', apply);
   document.addEventListener('webkitfullscreenchange', apply);
