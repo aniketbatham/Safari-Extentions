@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEAM X Extensions — AdBlock &amp; Dark Mode</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --card: #141824;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5fa;
+      --muted: #98a2ba;
+      --accent: #38bdf8;
+      --red: #f87171;
+      --gold: #f4cf73;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #151b2e 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      padding: 36px 18px 64px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+    header { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); max-width: 640px; font-size: 16px; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); color: var(--green);
+    }
+    .tag-gold { background: rgba(244, 207, 115, 0.16); color: var(--gold); }
+    .tag-red { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+    p, li { color: var(--muted); font-size: 14px; }
+    ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #07121f; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+    .cmd-box {
+      background: #090b10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: #dbeafe;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.16); color: var(--accent); border: none;
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    a.link { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">TEAM X • Free &amp; Open Source</span>
+      <h1>AdBlock &amp; Dark Mode by TEAM X</h1>
+      <p class="lead">Block YouTube, Spotify Web Player, and web ads—plus smart automatic dark mode for every bright website.</p>
+    </header>
+
+    <section class="features">
+      <div class="card">
+        <h2>AdBlock by TEAM X <span class="tag tag-red">v1.2.0</span></h2>
+        <p>Blocks YouTube player &amp; banner ads, Spotify Web Player (<code>open.spotify.com</code>) ads, trackers, and custom domains with auto-updating filter rules.</p>
+      </div>
+      <div class="card">
+        <h2>Dark Mode by TEAM X <span class="tag tag-gold">v1.1.0</span></h2>
+        <p>Turns light websites into comfortable dark mode while automatically skipping already-dark sites and keeping photos/videos natural. Toggle with <code>Cmd+Shift+L</code>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Safari (Free &amp; Permanent via Userscripts) <span class="tag">Recommended</span></h2>
+      <p>Stays enabled forever when you quit Safari—no Xcode or Apple Developer account needed.</p>
+      <ol>
+        <li>Install the free <a class="link" href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener">Userscripts app from the Mac App Store</a> and enable it in <strong>Safari &gt; Settings &gt; Extensions</strong> (<strong>Always Allow on Every Website</strong>).</li>
+        <li>Download the scripts ZIP (or run the 1-line Terminal command below, which creates <code>~/Documents/TEAM-X-Userscripts</code> automatically).</li>
+        <li>Open the <strong>Userscripts</strong> app in Applications → click <strong>Change Save Location</strong> → pick that folder.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/releases/TEAM-X-Userscripts.zip" download>Download Userscripts ZIP</a>
+        <a class="btn btn-secondary" href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener">Get Userscripts (Mac App Store)</a>
+      </div>
+      <div class="cmd-box">
+        <code id="installCmd">curl -fsSL https://github.com/aniketbatham/Safari-Extentions/raw/main/public/install.sh | bash</code>
+        <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Chrome, Brave, Arc, Edge &amp; Orion <span class="tag">100% Full Features</span></h2>
+      <ol>
+        <li>Download and unzip the Web Extensions pack below.</li>
+        <li>Open <code>chrome://extensions</code> (or <code>arc://extensions</code> / <code>brave://extensions</code>) and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select <code>adblock-extension</code> and <code>darkmode-extension</code>.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/releases/TEAM-X-WebExtensions.zip" download>Download Chrome / Arc / Brave ZIP</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Native Safari Apps (.app ZIP)</h2>
+      <p>Includes full Safari toolbar popups. If macOS Gatekeeper warns when opening, run <code>xattr -cr</code> on the unzipped folder (or use <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>) and enable <strong>Develop &gt; Allow Unsigned Extensions</strong> in Safari.</p>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="/releases/TEAM-X-Safari-Extensions.zip" download>Download Native Safari .app ZIP</a>
+        <a class="btn btn-secondary" href="https://github.com/aniketbatham/Safari-Extentions" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+    </section>
+
+    <footer>
+      Built by <strong>TEAM X</strong> • Hosted for easy sharing
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const origin = window.location.origin;
+      const el = document.getElementById('installCmd');
+      if (origin && origin.startsWith('http')) {
+        el.textContent = 'curl -fsSL ' + origin + '/install.sh | bash -s -- ' + origin;
+      }
+    })();
+
+    function copyInstall() {
+      const text = document.getElementById('installCmd').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

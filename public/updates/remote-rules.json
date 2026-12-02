@@ -1,0 +1,15 @@
+{
+  "rulesVersion": 1,
+  "blockDomains": [
+    "doubleclick.net",
+    "googleads.g.doubleclick.net",
+    "youtube.com/youtubei/v1/player/ad_break",
+    "spclient.wg.spotify.com/ad-logic",
+    "spclient.wg.spotify.com/ads"
+  ],
+  "cosmeticSelectors": [
+    "ytd-ad-slot-renderer",
+    ".ytp-ad-player-overlay-layout",
+    "[data-testid=\"ad-slot-container\"]"
+  ]
+}
