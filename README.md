@@ -11,10 +11,9 @@ Free, open-source extensions by **TEAM X**:
 ### Option 1: Safari via **Userscripts** (Free, No Xcode, Stays Enabled Forever!)
 Apple disables unsigned Safari `.app` extensions when you quit Safari unless signed by your own Apple ID. To avoid that completely **without Xcode**:
 1. Install the free, open-source **Userscripts** extension from the **Mac App Store** and enable it in **Safari > Settings > Extensions** (set to **Always Allow on Every Website**).
-2. Download these two scripts from the [`userscripts/`](userscripts) folder (or open raw & save into your Userscripts folder):
-   - [`teamx-adblock-yt-spotify.user.js`](https://raw.githubusercontent.com/aniketbatham/Safari-Extentions/main/userscripts/teamx-adblock-yt-spotify.user.js)
-   - [`teamx-darkmode.user.js`](https://raw.githubusercontent.com/aniketbatham/Safari-Extentions/main/userscripts/teamx-darkmode.user.js) *(press `Cmd + Shift + L` to toggle dark mode on any site)*
-3. They stay enabled permanently across Safari restarts and auto-update from GitHub!
+2. Download [`TEAM-X-Userscripts.zip`](https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Userscripts.zip) and double-click it to unzip `teamx-adblock-yt-spotify.user.js` and `teamx-darkmode.user.js`.
+3. Click the **Userscripts** icon in Safari's toolbar → click **Open Save Location** (or check which folder it uses in Userscripts settings) → move both `.user.js` files into that folder.
+4. They stay enabled permanently across Safari restarts and auto-update from GitHub!
 
 ---
 
