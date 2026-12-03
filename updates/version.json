@@ -1,7 +1,7 @@
 {
-  "adblockVersion": "1.6.0",
+  "adblockVersion": "1.7.0",
   "darkModeVersion": "1.1.0",
   "soundBoostVersion": "1.0.1",
   "downloadUrl": "https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Safari-Extensions.zip",
-  "notes": "455+ stealth rules (full image/sub_frame probe coverage, PostHog EU, IMA SDK, Tapad, CleverTap, Crypto-Loot & App-Measurement), YouTube/Spotify & popunder shield"
+  "notes": "Beacon blocking, Canvas/Audio anti-fingerprinting, Global Privacy Control (GPC), video/interstitial/sticky ad selectors & 459 rules"
 }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.6.0
+// @version      1.7.0
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -40,6 +40,72 @@
   setFlag('blockAdBlock', noopDetector);
   setFlag('fuckAdBlock', noopDetector);
 
+  // 0.2 Privacy Opt-out Signals (GPC + DNT) & Beacon/Fingerprint Shields
+  try { Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { configurable: true, enumerable: true, get: () => true }); } catch {}
+  try { Object.defineProperty(Navigator.prototype, 'doNotTrack', { configurable: true, enumerable: true, get: () => '1' }); } catch {}
+  const TRACKER_BEACON_HOSTS = [
+    'google-analytics.com', 'analytics.google.com', 'googletagmanager.com', 'facebook.com',
+    'clarity.ms', 'hotjar.com', 'hotjar.io', 'scorecardresearch.com', 'quantserve.com',
+    'mixpanel.com', 'mxpnl.com', 'amplitude.com', 'segment.io', 'segment.com', 'sentry.io',
+    'datadoghq.com', 'browser-intake-datadoghq.com', 'nr-data.net', 'posthog.com',
+    'cloudflareinsights.com', 'tiktok.com', 'byteoversea.com', 'reddit.com', 'redditmedia.com',
+    'pinimg.com', 'snapchat.com', 'ads-twitter.com', 'linkedin.com', 'mc.yandex.ru', 'amazon-adsystem.com',
+  ];
+  const fpSeed = ((Math.random() * 1e6) | 0) + 1;
+  const origGetImageData = CanvasRenderingContext2D.prototype.getImageData;
+  if (typeof origGetImageData === 'function') {
+    CanvasRenderingContext2D.prototype.getImageData = function (sx, sy, sw, sh, settings) {
+      const img = origGetImageData.call(this, sx, sy, sw, sh, settings);
+      try {
+        const d = img.data;
+        if (d && d.length >= 16) {
+          for (let i = 0; i < d.length; i += Math.max(4, ((d.length / 16) | 0) * 4)) {
+            if (d[i + 3] > 0) { d[i] = d[i] > 0 ? d[i] - 1 : 1; break; }
+          }
+        }
+      } catch {}
+      return img;
+    };
+  }
+  const origToDataURL = HTMLCanvasElement.prototype.toDataURL;
+  if (typeof origToDataURL === 'function') {
+    HTMLCanvasElement.prototype.toDataURL = function (...args) {
+      try {
+        if (this.width >= 16 && this.height >= 16) {
+          const ctx = this.getContext('2d');
+          if (ctx) {
+            const px = origGetImageData.call(ctx, 0, 0, 1, 1);
+            if (px.data[3] > 0) { px.data[0] = px.data[0] > 0 ? px.data[0] - 1 : 1; ctx.putImageData(px, 0, 0); }
+          }
+        }
+      } catch {}
+      return origToDataURL.apply(this, args);
+    };
+  }
+  const farbledAudioBuffers = new WeakSet();
+  const origGetChannelData = AudioBuffer.prototype.getChannelData;
+  if (typeof origGetChannelData === 'function') {
+    AudioBuffer.prototype.getChannelData = function (channel) {
+      const data = origGetChannelData.call(this, channel);
+      try {
+        if (!farbledAudioBuffers.has(this) && data && data.length > 0) {
+          let hasNonZero = false;
+          const step = Math.max(1, (data.length / 32) | 0);
+          for (let i = 0; i < data.length; i += step) {
+            if (data[i] !== 0) { hasNonZero = true; break; }
+          }
+          if (hasNonZero) {
+            const delta = ((fpSeed % 7) + 1) * 1e-6;
+            data[0] += delta;
+            if (data.length > 4) data[data.length >> 1] -= delta;
+            farbledAudioBuffers.add(this);
+          }
+        }
+      } catch {}
+      return data;
+    };
+  }
+
   // 0.5 Redirect, Popunder & Invisible-Overlay Shield
   const KNOWN_POPUNDER_HOSTS = [
     'popads.net', 'popcash.net', 'propellerads.com', 'monetag.com', 'exoclick.com',
@@ -59,6 +125,18 @@
     const clean = (h || '').toLowerCase();
     return list.some((d) => clean === d || clean.endsWith('.' + d));
   };
+  const origSendBeacon = navigator.sendBeacon;
+  if (typeof origSendBeacon === 'function') {
+    Navigator.prototype.sendBeacon = function (url, data) {
+      if (typeof url === 'string') {
+        try {
+          const h = new URL(url, location.href).hostname.toLowerCase();
+          if (hostMatches(h, KNOWN_POPUNDER_HOSTS) || hostMatches(h, TRACKER_BEACON_HOSTS)) return false;
+        } catch {}
+      }
+      return origSendBeacon.call(this, url, data);
+    };
+  }
   const isSameSite = (a, b) => {
     if (!a || !b) return false;
     const ca = a.toLowerCase().replace(/^www\./, '');
@@ -280,6 +358,22 @@
     '.fc-ab-root,',
     '#adblock-modal,',
     '.adblock-overlay,',
+    '.video-ad-container,',
+    '.player-ad-wrapper,',
+    '.ad-video-slot,',
+    '.ima-ad-container,',
+    '[data-ad-type="video"],',
+    '.interstitial-ad,',
+    '.fullscreen-ad,',
+    '.ad-overlay,',
+    '.popup-ad,',
+    '.modal-ad,',
+    '[data-ad-type="interstitial"],',
+    '.sticky-ad-container,',
+    '.anchor-ad,',
+    '.sticky-footer-ad,',
+    '.bottom-ad-unit,',
+    '[data-ad-type="anchor"],',
     'img[src*="_ads_banner"],',
     'img[src*="advertising_ads"],',
     'object[data*="_ads_banner"],',
