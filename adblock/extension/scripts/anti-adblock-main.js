@@ -84,19 +84,12 @@
     }
   }
 
-  function shouldBlockCrossOriginPopup(rawUrl) {
-    if (!rawUrl || rawUrl === 'about:blank') return true;
+  function isSafeAuthOrPaymentUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return false;
     try {
       const parsed = new URL(rawUrl, location.href);
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
-      const host = parsed.hostname.toLowerCase();
-      if (isSameSite(host, location.hostname)) return false;
-      if (hostMatches(host, SAFE_AUTH_PAYMENT_HOSTS)) return false;
-      if (hostMatches(host, KNOWN_POPUNDER_HOSTS) || hostMatches(host, customBlocked)) return true;
-
-      // Block suspicious cross-origin window.open if user didn't click an explicit matching <a> link
-      if (lastExplicitLinkHost && isSameSite(host, lastExplicitLinkHost)) return false;
-      return true;
+      return hostMatches(parsed.hostname, SAFE_AUTH_PAYMENT_HOSTS);
     } catch {
       return false;
     }
@@ -104,6 +97,50 @@
 
   let lastExplicitLinkHost = '';
   let lastExplicitLinkTime = 0;
+  let lastTrustedGestureTime = 0;
+  let gestureConsumed = true;
+  let lastGestureInteractive = false;
+  let lastOpenedPopup = null;
+  let lastOpenedPopupAt = 0;
+
+  function hasFreshTrustedGesture(maxAgeMs = 450) {
+    if (gestureConsumed) return false;
+    if (!lastGestureInteractive) return false;
+    return Date.now() - lastTrustedGestureTime <= maxAgeMs;
+  }
+
+  function shouldAllowWindowOpen(rawUrl) {
+    if (isKnownAdRedirectUrl(rawUrl)) return false;
+
+    const cleanUrl = typeof rawUrl === 'string' ? rawUrl.trim() : '';
+    const authOrPayment = isSafeAuthOrPaymentUrl(cleanUrl);
+    if (authOrPayment && Date.now() - lastTrustedGestureTime <= 2500 && lastGestureInteractive) {
+      return true;
+    }
+
+    // Must originate from a fresh, unconsumed, trusted user click/key on an interactive control
+    if (!hasFreshTrustedGesture(450)) {
+      return false;
+    }
+
+    if (!cleanUrl || cleanUrl === 'about:blank') {
+      return true;
+    }
+
+    try {
+      const parsed = new URL(cleanUrl, location.href);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return parsed.protocol === 'blob:' || parsed.protocol === 'data:';
+      }
+      const host = parsed.hostname.toLowerCase();
+      if (isSameSite(host, location.hostname)) return true;
+      if (authOrPayment) return true;
+      if (lastExplicitLinkHost && isSameSite(host, lastExplicitLinkHost)) return true;
+      return false;
+    } catch {
+      return false;
+    }
+  }
 
   function isInvisibleOverlay(el) {
     if (!el || el === document.documentElement || el === document.body) return false;
@@ -134,9 +171,10 @@
     }
   }
 
-  // Capture clicks on invisible full-screen overlays and track explicit visible <a> clicks
-  const handleUserPointer = (event) => {
+  // Track trusted gestures & block invisible overlays + synthetic <a> clicks
+  const handleUserPointerDown = (event) => {
     if (!popupShieldEnabled) return;
+    if (!event.isTrusted) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
 
@@ -147,37 +185,103 @@
       notifyPopupBlocked(1);
       return;
     }
+    const anchor = target.closest('a[href]');
+    if (anchor && isInvisibleOverlay(anchor)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      anchor.remove();
+      notifyPopupBlocked(1);
+    }
+  };
+
+  const handleUserClick = (event) => {
+    if (!popupShieldEnabled) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
 
     const anchor = target.closest('a[href]');
-    if (anchor) {
-      if (isInvisibleOverlay(anchor)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        anchor.remove();
-        notifyPopupBlocked(1);
-        return;
+    if (!event.isTrusted) {
+      if (anchor) {
+        const href = anchor.href || '';
+        const isDownload = anchor.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
+        if (
+          isKnownAdRedirectUrl(href) ||
+          anchor.target === '_blank' ||
+          (!isDownload && !hasFreshTrustedGesture(450))
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          notifyPopupBlocked(1);
+        }
       }
+      return;
+    }
+
+    if (isInvisibleOverlay(target) || (anchor && isInvisibleOverlay(anchor))) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      (anchor && isInvisibleOverlay(anchor) ? anchor : target).remove();
+      notifyPopupBlocked(1);
+      lastTrustedGestureTime = 0;
+      gestureConsumed = true;
+      lastGestureInteractive = false;
+      return;
+    }
+
+    if (anchor) {
       try {
         const hrefUrl = new URL(anchor.href, location.href);
         if (isKnownAdRedirectUrl(hrefUrl.href)) {
           event.preventDefault();
           event.stopImmediatePropagation();
           notifyPopupBlocked(1);
+          lastTrustedGestureTime = 0;
+          gestureConsumed = true;
+          lastGestureInteractive = false;
           return;
         }
-        lastExplicitLinkHost = hrefUrl.hostname;
+        const rawHref = (anchor.getAttribute('href') || '').trim();
+        const isButtonLikeAnchor =
+          rawHref === '#' || rawHref === '' || rawHref.startsWith('javascript:');
+        lastExplicitLinkHost = isButtonLikeAnchor ? '' : hrefUrl.hostname;
         lastExplicitLinkTime = Date.now();
       } catch {}
     } else {
       lastExplicitLinkHost = '';
       lastExplicitLinkTime = 0;
     }
+
+    const interactive = Boolean(
+      target.closest(
+        'a[href], button, [role="button"], input[type="button"], input[type="submit"], input[type="image"], summary, label'
+      )
+    );
+    lastTrustedGestureTime = Date.now();
+    gestureConsumed = false;
+    lastGestureInteractive = interactive;
   };
 
-  document.addEventListener('pointerdown', handleUserPointer, true);
-  document.addEventListener('click', handleUserPointer, true);
+  const handleUserKeyDown = (event) => {
+    if (!popupShieldEnabled || !event.isTrusted) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const target = event.target;
+    const interactive =
+      target instanceof Element &&
+      Boolean(
+        target.closest(
+          'a[href], button, [role="button"], input[type="button"], input[type="submit"], summary'
+        )
+      );
+    lastTrustedGestureTime = Date.now();
+    gestureConsumed = false;
+    lastGestureInteractive = interactive;
+  };
 
-  // Guard window.open against popunder / click-hijack redirects
+  document.addEventListener('pointerdown', handleUserPointerDown, true);
+  document.addEventListener('click', handleUserClick, true);
+  document.addEventListener('keydown', handleUserKeyDown, true);
+
+  // Guard window.open against unrequested, timed, late, and popunder redirects
   const origWindowOpen = window.open;
   if (typeof origWindowOpen === 'function') {
     window.open = function (url, target, features) {
@@ -185,27 +289,108 @@
         if (Date.now() - lastExplicitLinkTime > 1500) {
           lastExplicitLinkHost = '';
         }
-        if (shouldBlockCrossOriginPopup(typeof url === 'string' ? url : '')) {
+        const rawUrl = typeof url === 'string' ? url : '';
+        if (!shouldAllowWindowOpen(rawUrl)) {
           notifyPopupBlocked(1);
           return null;
         }
+        gestureConsumed = true;
       }
-      return origWindowOpen.call(this, url, target, features);
+      const win = origWindowOpen.call(this, url, target, features);
+      if (popupShieldEnabled && win) {
+        lastOpenedPopup = win;
+        lastOpenedPopupAt = Date.now();
+        try {
+          const origPopupBlur = win.blur;
+          Object.defineProperty(win, 'blur', {
+            configurable: true,
+            value: function (...bArgs) {
+              if (popupShieldEnabled && Date.now() - lastOpenedPopupAt < 1500) {
+                try {
+                  if (!win.closed) {
+                    win.close();
+                    notifyPopupBlocked(1);
+                  }
+                } catch {}
+                lastOpenedPopup = null;
+                return;
+              }
+              if (typeof origPopupBlur === 'function') {
+                return origPopupBlur.apply(this, bArgs);
+              }
+            },
+          });
+        } catch {}
+      }
+      return win;
     };
   }
 
-  // Guard synthetic hidden <a href="..." target="_blank">.click() redirects
+  // Catch pop-under attempts that open a window then immediately pull parent window back to focus
+  const origWindowFocus = window.focus;
+  if (typeof origWindowFocus === 'function') {
+    window.focus = function (...args) {
+      if (popupShieldEnabled && lastOpenedPopup && Date.now() - lastOpenedPopupAt < 1500) {
+        try {
+          if (!lastOpenedPopup.closed) {
+            lastOpenedPopup.close();
+            notifyPopupBlocked(1);
+          }
+        } catch {}
+        lastOpenedPopup = null;
+      }
+      return origWindowFocus.apply(this, args);
+    };
+  }
+
+  // Guard programmatic <a href="...">.click() and synthetic dispatchEvent(new MouseEvent('click'))
+  function isAllowedAnchorProgrammaticClick(anchor) {
+    const href = anchor.href || '';
+    if (isKnownAdRedirectUrl(href)) return false;
+    if (!hasFreshTrustedGesture(500)) return false;
+    if (anchor.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:')) {
+      return true;
+    }
+    if (!anchor.target || anchor.target === '_self') {
+      try {
+        return isSameSite(new URL(href, location.href).hostname, location.hostname);
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
   const origAnchorClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function (...args) {
     if (popupShieldEnabled) {
-      const href = this.href || '';
-      if ((!this.isConnected && shouldBlockCrossOriginPopup(href)) || isKnownAdRedirectUrl(href)) {
+      if (!isAllowedAnchorProgrammaticClick(this)) {
         notifyPopupBlocked(1);
         return;
       }
+      gestureConsumed = true;
     }
     return origAnchorClick.apply(this, args);
   };
+
+  const origDispatchEvent = EventTarget.prototype.dispatchEvent;
+  if (typeof origDispatchEvent === 'function') {
+    EventTarget.prototype.dispatchEvent = function (event) {
+      if (
+        popupShieldEnabled &&
+        event &&
+        event.type === 'click' &&
+        this instanceof HTMLAnchorElement
+      ) {
+        if (!isAllowedAnchorProgrammaticClick(this)) {
+          notifyPopupBlocked(1);
+          return false;
+        }
+        gestureConsumed = true;
+      }
+      return origDispatchEvent.call(this, event);
+    };
+  }
 
   window.addEventListener('teamx-popup-shield-state', (event) => {
     if (!event || !event.detail) return;

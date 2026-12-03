@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AdBlock by TEAM X",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Fast, undetectable Safari ad, tracker & redirect blocker by TEAM X — YouTube, Spotify Web Player, popup shield, and 200+ rules.",
   "icons": {
     "16": "icons/icon-16.png",

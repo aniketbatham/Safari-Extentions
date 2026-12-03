@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.4.1
+// @version      1.4.2
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -73,19 +73,40 @@
       return hostMatches(parsed.hostname, KNOWN_POPUNDER_HOSTS);
     } catch { return false; }
   };
-  let lastExplicitLinkHost = '';
-  let lastExplicitLinkTime = 0;
-  const shouldBlockCrossOriginPopup = (raw) => {
-    if (!raw || raw === 'about:blank') return true;
+  const isSafeAuthOrPaymentUrl = (raw) => {
+    if (!raw || typeof raw !== 'string') return false;
     try {
       const parsed = new URL(raw, location.href);
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      return hostMatches(parsed.hostname, SAFE_AUTH_PAYMENT_HOSTS);
+    } catch { return false; }
+  };
+  let lastExplicitLinkHost = '';
+  let lastExplicitLinkTime = 0;
+  let lastTrustedGestureTime = 0;
+  let gestureConsumed = true;
+  let lastGestureInteractive = false;
+  let lastOpenedPopup = null;
+  let lastOpenedPopupAt = 0;
+  const hasFreshTrustedGesture = (maxAgeMs = 450) =>
+    !gestureConsumed && lastGestureInteractive && (Date.now() - lastTrustedGestureTime <= maxAgeMs);
+  const shouldAllowWindowOpen = (raw) => {
+    if (isKnownAdRedirectUrl(raw)) return false;
+    const cleanUrl = typeof raw === 'string' ? raw.trim() : '';
+    const authOrPayment = isSafeAuthOrPaymentUrl(cleanUrl);
+    if (authOrPayment && Date.now() - lastTrustedGestureTime <= 2500 && lastGestureInteractive) return true;
+    if (!hasFreshTrustedGesture(450)) return false;
+    if (!cleanUrl || cleanUrl === 'about:blank') return true;
+    try {
+      const parsed = new URL(cleanUrl, location.href);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        return parsed.protocol === 'blob:' || parsed.protocol === 'data:';
+      }
       const targetHost = parsed.hostname.toLowerCase();
-      if (isSameSite(targetHost, location.hostname)) return false;
-      if (hostMatches(targetHost, SAFE_AUTH_PAYMENT_HOSTS)) return false;
-      if (hostMatches(targetHost, KNOWN_POPUNDER_HOSTS)) return true;
-      if (lastExplicitLinkHost && isSameSite(targetHost, lastExplicitLinkHost)) return false;
-      return true;
+      if (isSameSite(targetHost, location.hostname)) return true;
+      if (authOrPayment) return true;
+      if (lastExplicitLinkHost && isSameSite(targetHost, lastExplicitLinkHost)) return true;
+      return false;
     } catch { return false; }
   };
   const isInvisibleOverlay = (el) => {
@@ -106,54 +127,129 @@
       return (style.position === 'fixed' || style.position === 'absolute') && z >= 999 && isTransparent && noText;
     } catch { return false; }
   };
-  const guardPointer = (event) => {
+  const guardPointerDown = (event) => {
+    if (!event.isTrusted) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
     if (isInvisibleOverlay(target)) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      target.remove();
-      return;
+      event.preventDefault(); event.stopImmediatePropagation(); target.remove(); return;
     }
     const anchor = target.closest('a[href]');
-    if (anchor) {
-      if (isInvisibleOverlay(anchor)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        anchor.remove();
-        return;
+    if (anchor && isInvisibleOverlay(anchor)) {
+      event.preventDefault(); event.stopImmediatePropagation(); anchor.remove();
+    }
+  };
+  const guardClick = (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const anchor = target.closest('a[href]');
+    if (!event.isTrusted) {
+      if (anchor) {
+        const href = anchor.href || '';
+        const isDownload = anchor.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:');
+        if (isKnownAdRedirectUrl(href) || anchor.target === '_blank' || (!isDownload && !hasFreshTrustedGesture(450))) {
+          event.preventDefault(); event.stopImmediatePropagation();
+        }
       }
+      return;
+    }
+    if (isInvisibleOverlay(target) || (anchor && isInvisibleOverlay(anchor))) {
+      event.preventDefault(); event.stopImmediatePropagation();
+      (anchor && isInvisibleOverlay(anchor) ? anchor : target).remove();
+      lastTrustedGestureTime = 0; gestureConsumed = true; lastGestureInteractive = false;
+      return;
+    }
+    if (anchor) {
       try {
         const hrefUrl = new URL(anchor.href, location.href);
         if (isKnownAdRedirectUrl(hrefUrl.href)) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
+          event.preventDefault(); event.stopImmediatePropagation();
+          lastTrustedGestureTime = 0; gestureConsumed = true; lastGestureInteractive = false;
           return;
         }
-        lastExplicitLinkHost = hrefUrl.hostname;
+        const rawHref = (anchor.getAttribute('href') || '').trim();
+        const isBtnAnchor = rawHref === '#' || rawHref === '' || rawHref.startsWith('javascript:');
+        lastExplicitLinkHost = isBtnAnchor ? '' : hrefUrl.hostname;
         lastExplicitLinkTime = Date.now();
       } catch {}
     } else {
-      lastExplicitLinkHost = '';
-      lastExplicitLinkTime = 0;
+      lastExplicitLinkHost = ''; lastExplicitLinkTime = 0;
     }
+    lastTrustedGestureTime = Date.now();
+    gestureConsumed = false;
+    lastGestureInteractive = Boolean(target.closest('a[href], button, [role="button"], input[type="button"], input[type="submit"], input[type="image"], summary, label'));
   };
-  document.addEventListener('pointerdown', guardPointer, true);
-  document.addEventListener('click', guardPointer, true);
+  const guardKeyDown = (event) => {
+    if (!event.isTrusted || (event.key !== 'Enter' && event.key !== ' ')) return;
+    lastTrustedGestureTime = Date.now();
+    gestureConsumed = false;
+    lastGestureInteractive = event.target instanceof Element && Boolean(event.target.closest('a[href], button, [role="button"], input[type="button"], input[type="submit"], summary'));
+  };
+  document.addEventListener('pointerdown', guardPointerDown, true);
+  document.addEventListener('click', guardClick, true);
+  document.addEventListener('keydown', guardKeyDown, true);
   const origWindowOpen = window.open;
   if (typeof origWindowOpen === 'function') {
     window.open = function (url, target, features) {
       if (Date.now() - lastExplicitLinkTime > 1500) lastExplicitLinkHost = '';
-      if (shouldBlockCrossOriginPopup(typeof url === 'string' ? url : '')) return null;
-      return origWindowOpen.call(this, url, target, features);
+      if (!shouldAllowWindowOpen(typeof url === 'string' ? url : '')) return null;
+      gestureConsumed = true;
+      const win = origWindowOpen.call(this, url, target, features);
+      if (win) {
+        lastOpenedPopup = win; lastOpenedPopupAt = Date.now();
+        try {
+          const origBlur = win.blur;
+          Object.defineProperty(win, 'blur', {
+            configurable: true,
+            value: function (...bArgs) {
+              if (Date.now() - lastOpenedPopupAt < 1500) {
+                try { if (!win.closed) win.close(); } catch {}
+                lastOpenedPopup = null;
+                return;
+              }
+              if (typeof origBlur === 'function') return origBlur.apply(this, bArgs);
+            },
+          });
+        } catch {}
+      }
+      return win;
     };
   }
+  const origWindowFocus = window.focus;
+  if (typeof origWindowFocus === 'function') {
+    window.focus = function (...args) {
+      if (lastOpenedPopup && Date.now() - lastOpenedPopupAt < 1500) {
+        try { if (!lastOpenedPopup.closed) lastOpenedPopup.close(); } catch {}
+        lastOpenedPopup = null;
+      }
+      return origWindowFocus.apply(this, args);
+    };
+  }
+  const isAllowedAnchorProgrammaticClick = (anchor) => {
+    const href = anchor.href || '';
+    if (isKnownAdRedirectUrl(href) || !hasFreshTrustedGesture(500)) return false;
+    if (anchor.hasAttribute('download') || href.startsWith('blob:') || href.startsWith('data:')) return true;
+    if (!anchor.target || anchor.target === '_self') {
+      try { return isSameSite(new URL(href, location.href).hostname, location.hostname); } catch { return false; }
+    }
+    return false;
+  };
   const origAnchorClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function (...args) {
-    const href = this.href || '';
-    if ((!this.isConnected && shouldBlockCrossOriginPopup(href)) || isKnownAdRedirectUrl(href)) return;
+    if (!isAllowedAnchorProgrammaticClick(this)) return;
+    gestureConsumed = true;
     return origAnchorClick.apply(this, args);
   };
+  const origDispatchEvent = EventTarget.prototype.dispatchEvent;
+  if (typeof origDispatchEvent === 'function') {
+    EventTarget.prototype.dispatchEvent = function (event) {
+      if (event && event.type === 'click' && this instanceof HTMLAnchorElement) {
+        if (!isAllowedAnchorProgrammaticClick(this)) return false;
+        gestureConsumed = true;
+      }
+      return origDispatchEvent.call(this, event);
+    };
+  }
 
   const host = (location.hostname || '').toLowerCase();
   const isYouTube = host === 'youtube.com' || host.endsWith('.youtube.com');
