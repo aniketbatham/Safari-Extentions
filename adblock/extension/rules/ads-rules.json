@@ -2371,12 +2371,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "*_ads_banner*",
+      "urlFilter": "_ads_banner",
       "resourceTypes": [
         "image",
-        "object",
         "sub_frame",
         "media",
+        "script",
         "xmlhttprequest",
         "other"
       ]
@@ -2389,12 +2389,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "*/pr_advertising_*",
+      "urlFilter": "/pr_advertising_",
       "resourceTypes": [
         "image",
-        "object",
         "sub_frame",
         "media",
+        "script",
         "xmlhttprequest",
         "other"
       ]
@@ -2407,10 +2407,9 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "*advertising_ads*",
+      "urlFilter": "advertising_ads",
       "resourceTypes": [
         "image",
-        "object",
         "sub_frame",
         "media",
         "script",
@@ -2426,12 +2425,12 @@
       "type": "block"
     },
     "condition": {
-      "urlFilter": "*/banners/*_ads_*",
+      "urlFilter": "*://*/banners/*_ads_*",
       "resourceTypes": [
         "image",
-        "object",
         "sub_frame",
         "media",
+        "script",
         "xmlhttprequest",
         "other"
       ]

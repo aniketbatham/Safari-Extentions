@@ -156,3 +156,23 @@ test('blockPopups defaults to true and normalizes booleans cleanly', () => {
   const restored = core.normalizeSettings({ blockPopups: undefined });
   assert.equal(restored.blockPopups, true);
 });
+
+test('all DNR rules use valid Safari resourceTypes and unique positive ids', () => {
+  const allowed = new Set([
+    'main_frame', 'sub_frame', 'script', 'stylesheet', 'image',
+    'font', 'xmlhttprequest', 'ping', 'media', 'websocket', 'other',
+  ]);
+  for (const rel of ['rules/ads-rules.json', 'rules/trackers-rules.json']) {
+    const raw = fs.readFileSync(path.join(EXT_DIR, rel), 'utf8');
+    const rules = JSON.parse(raw);
+    const ids = new Set();
+    for (const r of rules) {
+      assert.equal(Number.isInteger(r.id) && r.id > 0, true);
+      assert.equal(ids.has(r.id), false);
+      ids.add(r.id);
+      for (const rt of r.condition?.resourceTypes || []) {
+        assert.equal(allowed.has(rt), true, `Unsupported resourceType ${rt} in ${rel} rule ${r.id}`);
+      }
+    }
+  }
+});
