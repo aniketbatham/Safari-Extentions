@@ -11,6 +11,7 @@
     blockSpotifyAds: document.getElementById('blockSpotifyAds'),
     blockTrackers: document.getElementById('blockTrackers'),
     cosmeticFiltering: document.getElementById('cosmeticFiltering'),
+    blockPopups: document.getElementById('blockPopups'),
     pageBlocked: document.getElementById('pageBlocked'),
     totalBlocked: document.getElementById('totalBlocked'),
     siteHost: document.getElementById('siteHost'),
@@ -42,6 +43,7 @@
     els.blockSpotifyAds.checked = settings.blockSpotifyAds;
     els.blockTrackers.checked = settings.blockTrackers;
     els.cosmeticFiltering.checked = settings.cosmeticFiltering;
+    els.blockPopups.checked = settings.blockPopups;
 
     if (!els.feedUrlInput.matches(':focus')) {
       els.feedUrlInput.value = settings.updateFeedUrl || '';
@@ -170,7 +172,7 @@
         window.open('teamx-share://share');
       }
       setTimeout(() => {
-        els.shareFeedback.textContent = '170+ Stealth Rules';
+        els.shareFeedback.textContent = '185+ Stealth Rules';
       }, 2500);
       return;
     } catch {
@@ -228,6 +230,9 @@
     });
     els.cosmeticFiltering.addEventListener('change', () => {
       saveSettings({ ...settings, cosmeticFiltering: els.cosmeticFiltering.checked });
+    });
+    els.blockPopups.addEventListener('change', () => {
+      saveSettings({ ...settings, blockPopups: els.blockPopups.checked });
     });
 
     els.addCustomDomainBtn.addEventListener('click', () => {

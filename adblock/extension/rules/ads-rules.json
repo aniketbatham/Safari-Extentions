@@ -123,5 +123,20 @@
   { "id": 122, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||an.yandex.ru^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"] } },
   { "id": 123, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||ads.twitch.tv^", "resourceTypes": ["script", "xmlhttprequest", "media", "other"] } },
   { "id": 124, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||spade.twitch.tv^", "resourceTypes": ["xmlhttprequest", "ping", "other"] } },
-  { "id": 125, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||s0.2mdn.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "media", "other"] } }
+  { "id": 125, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||s0.2mdn.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "media", "other"] } },
+  { "id": 126, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||realsrv.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 127, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||oclasrv.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 128, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||tsyndicate.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 129, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||magsrv.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 130, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||monetag.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 131, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adcash.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 132, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||popmyads.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 133, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||ero-advertising.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 134, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||betteradsystem.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 135, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||bidgear.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 136, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adskeeper.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 137, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adskeeper.co.uk^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 138, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||highperformanceformat.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 139, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||profitabledisplaycontent.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 140, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||onclkds.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } }
 ]

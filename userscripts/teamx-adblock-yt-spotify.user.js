@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.3.0
-// @description  Stealth, fast ad blocker for YouTube, Spotify Web Player (open.spotify.com), and web pages with anti-adblock defusal.
+// @version      1.4.0
+// @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
 // @match        http://*/*
@@ -39,6 +39,121 @@
   };
   setFlag('blockAdBlock', noopDetector);
   setFlag('fuckAdBlock', noopDetector);
+
+  // 0.5 Redirect, Popunder & Invisible-Overlay Shield
+  const KNOWN_POPUNDER_HOSTS = [
+    'popads.net', 'popcash.net', 'propellerads.com', 'monetag.com', 'exoclick.com',
+    'realsrv.com', 'oclasrv.com', 'tsyndicate.com', 'magsrv.com', 'adsterra.com',
+    'highperformanceformat.com', 'profitabledisplaycontent.com', 'clickadu.com',
+    'hilltopads.net', 'admaven.com', 'onclkds.com', 'acint.net', 'adcash.com',
+    'popmyads.com', 'ero-advertising.com', 'betteradsystem.com', 'trafficjunky.net',
+    'juicyads.com', 'doubleclick.net', 'googlesyndication.com', 'googleadservices.com',
+    'taboola.com', 'outbrain.com', 'revcontent.com', 'mgid.com', 'bidgear.com',
+    'adskeeper.com', 'adskeeper.co.uk',
+  ];
+  const SAFE_AUTH_PAYMENT_HOSTS = [
+    'accounts.google.com', 'appleid.apple.com', 'github.com', 'login.microsoftonline.com',
+    'facebook.com', 'discord.com', 'checkout.stripe.com', 'paypal.com', 'razorpay.com', 'paytm.com',
+  ];
+  const hostMatches = (h, list) => {
+    const clean = (h || '').toLowerCase();
+    return list.some((d) => clean === d || clean.endsWith('.' + d));
+  };
+  const isSameSite = (a, b) => {
+    if (!a || !b) return false;
+    const ca = a.toLowerCase().replace(/^www\./, '');
+    const cb = b.toLowerCase().replace(/^www\./, '');
+    return ca === cb || ca.endsWith('.' + cb) || cb.endsWith('.' + ca);
+  };
+  const isKnownAdRedirectUrl = (raw) => {
+    if (!raw || typeof raw !== 'string') return false;
+    try {
+      const parsed = new URL(raw, location.href);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      return hostMatches(parsed.hostname, KNOWN_POPUNDER_HOSTS);
+    } catch { return false; }
+  };
+  let lastExplicitLinkHost = '';
+  let lastExplicitLinkTime = 0;
+  const shouldBlockCrossOriginPopup = (raw) => {
+    if (!raw || raw === 'about:blank') return true;
+    try {
+      const parsed = new URL(raw, location.href);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      const targetHost = parsed.hostname.toLowerCase();
+      if (isSameSite(targetHost, location.hostname)) return false;
+      if (hostMatches(targetHost, SAFE_AUTH_PAYMENT_HOSTS)) return false;
+      if (hostMatches(targetHost, KNOWN_POPUNDER_HOSTS)) return true;
+      if (lastExplicitLinkHost && isSameSite(targetHost, lastExplicitLinkHost)) return false;
+      return true;
+    } catch { return false; }
+  };
+  const isInvisibleOverlay = (el) => {
+    if (!el || el === document.documentElement || el === document.body) return false;
+    try {
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.width < window.innerWidth * 0.6 || rect.height < window.innerHeight * 0.6) return false;
+      if (el.tagName === 'A') {
+        const href = el.getAttribute('href') || '';
+        if (href && !isSameSite(new URL(href, location.href).hostname, location.hostname)) return true;
+      }
+      const z = parseInt(style.zIndex, 10) || 0;
+      const opacity = parseFloat(style.opacity);
+      const bg = style.backgroundColor || '';
+      const isTransparent = opacity < 0.08 || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent';
+      const noText = (el.textContent || '').trim().length === 0 && !el.querySelector('video, audio, input, button');
+      return (style.position === 'fixed' || style.position === 'absolute') && z >= 999 && isTransparent && noText;
+    } catch { return false; }
+  };
+  const guardPointer = (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (isInvisibleOverlay(target)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      target.remove();
+      return;
+    }
+    const anchor = target.closest('a[href]');
+    if (anchor) {
+      if (isInvisibleOverlay(anchor)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        anchor.remove();
+        return;
+      }
+      try {
+        const hrefUrl = new URL(anchor.href, location.href);
+        if (isKnownAdRedirectUrl(hrefUrl.href)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        lastExplicitLinkHost = hrefUrl.hostname;
+        lastExplicitLinkTime = Date.now();
+      } catch {}
+    } else {
+      lastExplicitLinkHost = '';
+      lastExplicitLinkTime = 0;
+    }
+  };
+  document.addEventListener('pointerdown', guardPointer, true);
+  document.addEventListener('click', guardPointer, true);
+  const origWindowOpen = window.open;
+  if (typeof origWindowOpen === 'function') {
+    window.open = function (url, target, features) {
+      if (Date.now() - lastExplicitLinkTime > 1500) lastExplicitLinkHost = '';
+      if (shouldBlockCrossOriginPopup(typeof url === 'string' ? url : '')) return null;
+      return origWindowOpen.call(this, url, target, features);
+    };
+  }
+  const origAnchorClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function (...args) {
+    const href = this.href || '';
+    if ((!this.isConnected && shouldBlockCrossOriginPopup(href)) || isKnownAdRedirectUrl(href)) return;
+    return origAnchorClick.apply(this, args);
+  };
 
   const host = (location.hostname || '').toLowerCase();
   const isYouTube = host === 'youtube.com' || host.endsWith('.youtube.com');

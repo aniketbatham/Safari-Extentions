@@ -15,6 +15,7 @@
     blockYouTubeAds: true,
     blockSpotifyAds: true,
     cosmeticFiltering: true,
+    blockPopups: true,
     allowlistedSites: [],
     customBlockedDomains: [],
     updateFeedUrl: DEFAULT_UPDATE_FEED_URL,
@@ -111,6 +112,8 @@
         typeof src.cosmeticFiltering === 'boolean'
           ? src.cosmeticFiltering
           : DEFAULT_SETTINGS.cosmeticFiltering,
+      blockPopups:
+        typeof src.blockPopups === 'boolean' ? src.blockPopups : DEFAULT_SETTINGS.blockPopups,
       allowlistedSites: sanitizeHostList(src.allowlistedSites),
       customBlockedDomains: sanitizeHostList(src.customBlockedDomains),
       updateFeedUrl: normalizeFeedUrl(src.updateFeedUrl),

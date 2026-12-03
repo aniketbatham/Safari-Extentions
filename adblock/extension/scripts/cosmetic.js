@@ -154,12 +154,34 @@
   function evaluate(rawSettings) {
     const settings = core.normalizeSettings(rawSettings);
     activeSelectors = [...AD_SELECTORS, ...settings.remoteCosmeticSelectors];
-    const shouldEnable =
-      core.shouldBlockOnPage(settings, location.hostname) && settings.cosmeticFiltering;
-    if (shouldEnable) injectStealthScript();
-    applyCosmeticCss(shouldEnable);
-    if (shouldEnable) startObserver();
+    const allowBlocking = core.shouldBlockOnPage(settings, location.hostname);
+    const shouldCosmetic = allowBlocking && settings.cosmeticFiltering;
+    const shouldPopups = allowBlocking && settings.blockPopups;
+
+    if (shouldCosmetic || shouldPopups) injectStealthScript();
+    window.dispatchEvent(
+      new CustomEvent('teamx-popup-shield-state', {
+        detail: {
+          enabled: shouldPopups,
+          customBlocked: [...settings.customBlockedDomains, ...settings.remoteBlockedDomains],
+        },
+      })
+    );
+
+    applyCosmeticCss(shouldCosmetic);
+    if (shouldCosmetic) startObserver();
   }
+
+  window.addEventListener('message', (event) => {
+    if (
+      event.source === window &&
+      event.data &&
+      event.data.source === 'teamx-adblock-popup' &&
+      event.data.type === 'POPUP_BLOCKED'
+    ) {
+      reportBlocked(Number(event.data.count) || 1);
+    }
+  });
 
   injectStealthScript();
 

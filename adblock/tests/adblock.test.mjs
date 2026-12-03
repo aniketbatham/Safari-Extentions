@@ -145,3 +145,14 @@ test('compareSemver, sanitizeCssSelectors, and buildRemoteBlockRules handle remo
   assert.equal(remoteRules[1].id, 30001);
   assert.equal(remoteRules[1].condition.urlFilter, '||youtube.com/youtubei/v1/player/ad_break');
 });
+
+test('blockPopups defaults to true and normalizes booleans cleanly', () => {
+  const defaults = core.normalizeSettings();
+  assert.equal(defaults.blockPopups, true);
+
+  const disabled = core.normalizeSettings({ blockPopups: false });
+  assert.equal(disabled.blockPopups, false);
+
+  const restored = core.normalizeSettings({ blockPopups: undefined });
+  assert.equal(restored.blockPopups, true);
+});
