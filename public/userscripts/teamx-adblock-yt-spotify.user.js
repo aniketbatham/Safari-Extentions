@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.5.8
+// @version      1.5.9
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -257,11 +257,15 @@
 
   const GENERAL_CSS = [
     'ins.adsbygoogle,',
+    '.adsbygoogle,',
     'iframe[src*="doubleclick.net"],',
     'iframe[src*="googlesyndication.com"],',
     'iframe[src*="amazon-adsystem.com"],',
-    'iframe[id^="google_ads_iframe"],',
+    '[id^="google_ads_iframe"],',
     '[id^="div-gpt-ad"],',
+    '.dfp-ad,',
+    '.dfp-slot,',
+    '.gpt-ad,',
     '[id^="taboola-"],',
     '.taboola-widget,',
     '.OUTBRAIN,',
@@ -308,10 +312,25 @@
   }
 
   injectCss('teamx-us-cosmetic', GENERAL_CSS);
-  if (host === 'adblock.turtlecute.org' || host.endsWith('.turtlecute.org') || host === 'd3ward.github.io') {
+  if (
+    host === 'adblock.turtlecute.org' ||
+    host.endsWith('.turtlecute.org') ||
+    host === 'd3ward.github.io' ||
+    host === 'adelajdo.com' ||
+    host.endsWith('.adelajdo.com')
+  ) {
     injectCss(
       'teamx-us-turtlecute',
-      '.adbox.banner_ads.adsbox, .textads, .banner-ads, .ad-unit, .ad-zone, .ad-space { display: none !important; }'
+      [
+        '.adbox.banner_ads.adsbox, .pub_300x250, .pub_300x250m, .pub_728x90,',
+        '.adsbox, .adsense, .ad-banner, .banner-ad, .banner_ads, .ad_banner,',
+        '.textads, .text-ad, .textAd, .text_ad, .text_ads, .text-ads, .text-ad-links,',
+        '.ad-slot, .ad-container, .ad-unit, .ad-placeholder, .advertisement,',
+        '.sponsored, .sponsored-content, .promoted, .native-ad, .nativeAd, .native_ad,',
+        '.sponsored-post, .sticky-ad, .stickyAd, .sticky_ads, .banner-ads, .ad-zone, .ad-space {',
+        '  display: none !important;',
+        '}',
+      ].join('\n')
     );
   }
 

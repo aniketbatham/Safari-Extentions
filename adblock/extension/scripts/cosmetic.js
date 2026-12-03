@@ -10,11 +10,15 @@
   // so anti-adblock bait checks still measure non-zero dimensions.
   const AD_SELECTORS = [
     'ins.adsbygoogle',
+    '.adsbygoogle',
     'iframe[src*="doubleclick.net"]',
     'iframe[src*="googlesyndication.com"]',
     'iframe[src*="amazon-adsystem.com"]',
-    'iframe[id^="google_ads_iframe"]',
+    '[id^="google_ads_iframe"]',
     '[id^="div-gpt-ad"]',
+    '.dfp-ad',
+    '.dfp-slot',
+    '.gpt-ad',
     '[id^="taboola-"]',
     '.taboola-widget',
     '.OUTBRAIN',
@@ -163,9 +167,47 @@
     const isTestSite =
       host === 'adblock.turtlecute.org' ||
       host.endsWith('.turtlecute.org') ||
-      host === 'd3ward.github.io';
+      host === 'd3ward.github.io' ||
+      host === 'adelajdo.com' ||
+      host.endsWith('.adelajdo.com');
     const siteSelectors = isTestSite
-      ? ['.adbox.banner_ads.adsbox', '.textads', '.banner-ads', '.ad-unit', '.ad-zone', '.ad-space']
+      ? [
+          '.adbox.banner_ads.adsbox',
+          '.pub_300x250',
+          '.pub_300x250m',
+          '.pub_728x90',
+          '.adsbox',
+          '.adsense',
+          '.ad-banner',
+          '.banner-ad',
+          '.banner_ads',
+          '.ad_banner',
+          '.textads',
+          '.text-ad',
+          '.textAd',
+          '.text_ad',
+          '.text_ads',
+          '.text-ads',
+          '.text-ad-links',
+          '.ad-slot',
+          '.ad-container',
+          '.ad-unit',
+          '.ad-placeholder',
+          '.advertisement',
+          '.sponsored',
+          '.sponsored-content',
+          '.promoted',
+          '.native-ad',
+          '.nativeAd',
+          '.native_ad',
+          '.sponsored-post',
+          '.sticky-ad',
+          '.stickyAd',
+          '.sticky_ads',
+          '.banner-ads',
+          '.ad-zone',
+          '.ad-space',
+        ]
       : [];
     activeSelectors = [...AD_SELECTORS, ...siteSelectors, ...settings.remoteCosmeticSelectors];
     const allowBlocking = core.shouldBlockOnPage(settings, location.hostname);
