@@ -40,6 +40,12 @@
     '.fc-ab-root',
     '#adblock-modal',
     '.adblock-overlay',
+    'img[src*="_ads_banner"]',
+    'img[src*="advertising_ads"]',
+    'object[data*="_ads_banner"]',
+    'embed[src*="_ads_banner"]',
+    'object[type="application/x-shockwave-flash"][data*="ads"]',
+    'embed[type="application/x-shockwave-flash"][src*="ads"]',
   ];
 
   let activeSelectors = AD_SELECTORS;

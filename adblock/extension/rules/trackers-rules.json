@@ -43,5 +43,15 @@
   { "id": 1042, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||datadoghq-browser-agent.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
   { "id": 1043, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adsafeprotected.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
   { "id": 1044, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||trk.pinterest.com^", "resourceTypes": ["image", "xmlhttprequest", "ping", "other"] } },
-  { "id": 1045, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||alb.reddit.com^", "resourceTypes": ["image", "xmlhttprequest", "ping", "other"] } }
+  { "id": 1045, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||alb.reddit.com^", "resourceTypes": ["image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1046, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||googletagmanager.com^", "resourceTypes": ["script", "sub_frame", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1047, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sentry-cdn.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1048, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||sentry.io^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1049, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||bugsnag.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1050, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||d2wy8f7a9ursnm.cloudfront.net^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1051, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||rollbar.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1052, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||trackjs.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1053, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||inspectlet.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1054, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||luckyorange.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } },
+  { "id": 1055, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||smartlook.com^", "resourceTypes": ["script", "xmlhttprequest", "ping", "other"] } }
 ]

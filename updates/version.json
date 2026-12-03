@@ -1,7 +1,7 @@
 {
-  "adblockVersion": "1.4.0",
+  "adblockVersion": "1.4.1",
   "darkModeVersion": "1.1.0",
   "soundBoostVersion": "1.0.1",
   "downloadUrl": "https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Safari-Extensions.zip",
-  "notes": "Redirect & popunder shield (stops tap-anywhere hijacks & invisible overlays), 185+ stealth rules, YouTube/Spotify adblock & SoundBoost v1.0.1"
+  "notes": "200+ stealth rules (adds GA4/GTM, Sentry, Bugsnag, and banner filters), redirect/popunder shield, YouTube/Spotify adblock & SoundBoost v1.0.1"
 }

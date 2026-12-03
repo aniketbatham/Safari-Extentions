@@ -138,5 +138,11 @@
   { "id": 137, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adskeeper.co.uk^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
   { "id": 138, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||highperformanceformat.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
   { "id": 139, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||profitabledisplaycontent.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
-  { "id": 140, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||onclkds.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } }
+  { "id": 140, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||onclkds.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "main_frame", "ping", "other"] } },
+  { "id": 141, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "*_ads_banner*", "resourceTypes": ["image", "object", "sub_frame", "media", "xmlhttprequest", "other"] } },
+  { "id": 142, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "*/pr_advertising_*", "resourceTypes": ["image", "object", "sub_frame", "media", "xmlhttprequest", "other"] } },
+  { "id": 143, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "*advertising_ads*", "resourceTypes": ["image", "object", "sub_frame", "media", "script", "xmlhttprequest", "other"] } },
+  { "id": 144, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "*/banners/*_ads_*", "resourceTypes": ["image", "object", "sub_frame", "media", "xmlhttprequest", "other"] } },
+  { "id": 145, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "*/ads/ads.js*", "resourceTypes": ["script", "xmlhttprequest", "other"] } },
+  { "id": 146, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||yastatic.net/pcode/^", "resourceTypes": ["script", "xmlhttprequest", "other"] } }
 ]

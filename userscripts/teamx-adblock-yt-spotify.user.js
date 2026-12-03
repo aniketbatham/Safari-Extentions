@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.4.0
+// @version      1.4.1
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -179,7 +179,13 @@
     '[aria-label="Advertisement"],',
     '.fc-ab-root,',
     '#adblock-modal,',
-    '.adblock-overlay {',
+    '.adblock-overlay,',
+    'img[src*="_ads_banner"],',
+    'img[src*="advertising_ads"],',
+    'object[data*="_ads_banner"],',
+    'embed[src*="_ads_banner"],',
+    'object[type="application/x-shockwave-flash"][data*="ads"],',
+    'embed[type="application/x-shockwave-flash"][src*="ads"] {',
     '  display: none !important;',
     '}',
   ].join('\n');
