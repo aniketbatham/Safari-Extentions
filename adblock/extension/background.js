@@ -64,6 +64,35 @@
         removeRuleIds,
         addRules: [...allowRules, ...customBlockRules, ...remoteBlockRules],
       });
+
+      if (settings.globalEnabled) {
+        try {
+          await ext.declarativeNetRequest.updateDynamicRules({
+            removeRuleIds: [9001],
+            addRules: [
+              {
+                id: 9001,
+                priority: 1,
+                action: { type: 'block' },
+                condition: {
+                  urlFilter: '||redirector.googlevideo.com^',
+                  excludedInitiatorDomains: [
+                    'youtube.com',
+                    'www.youtube.com',
+                    'm.youtube.com',
+                    'music.youtube.com',
+                    'youtu.be',
+                    'youtube-nocookie.com',
+                  ],
+                  resourceTypes: ['script', 'image', 'xmlhttprequest', 'sub_frame', 'media', 'ping', 'other'],
+                },
+              },
+            ],
+          });
+        } catch {
+          // Ignore if Safari version predates excludedInitiatorDomains
+        }
+      }
     } catch {
       // Ignore dynamic rule errors on unsupported platforms
     }
