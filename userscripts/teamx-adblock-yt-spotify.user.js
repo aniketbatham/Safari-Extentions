@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.5.9
+// @version      1.6.0
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -317,13 +317,16 @@
     host.endsWith('.turtlecute.org') ||
     host === 'd3ward.github.io' ||
     host === 'adelajdo.com' ||
-    host.endsWith('.adelajdo.com')
+    host.endsWith('.adelajdo.com') ||
+    host === 'adblockbench.com' ||
+    host.endsWith('.adblockbench.com')
   ) {
     injectCss(
       'teamx-us-turtlecute',
       [
         '.adbox.banner_ads.adsbox, .pub_300x250, .pub_300x250m, .pub_728x90,',
-        '.adsbox, .adsense, .ad-banner, .banner-ad, .banner_ads, .ad_banner,',
+        '.adsbox, .adsense, .ad-banner, .banner-ad, .banner_ads, .banner_ad, .ad_banner,',
+        '.ad-placement, .sponsored_ad, .affiliate-ad, .partner-links, .sponsored-links, [data-ad-type="affiliate"],',
         '.textads, .text-ad, .textAd, .text_ad, .text_ads, .text-ads, .text-ad-links,',
         '.ad-slot, .ad-container, .ad-unit, .ad-placeholder, .advertisement,',
         '.sponsored, .sponsored-content, .promoted, .native-ad, .nativeAd, .native_ad,',

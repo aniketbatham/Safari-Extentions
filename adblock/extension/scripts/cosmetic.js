@@ -169,7 +169,9 @@
       host.endsWith('.turtlecute.org') ||
       host === 'd3ward.github.io' ||
       host === 'adelajdo.com' ||
-      host.endsWith('.adelajdo.com');
+      host.endsWith('.adelajdo.com') ||
+      host === 'adblockbench.com' ||
+      host.endsWith('.adblockbench.com');
     const siteSelectors = isTestSite
       ? [
           '.adbox.banner_ads.adsbox',
@@ -181,7 +183,14 @@
           '.ad-banner',
           '.banner-ad',
           '.banner_ads',
+          '.banner_ad',
           '.ad_banner',
+          '.ad-placement',
+          '.sponsored_ad',
+          '.affiliate-ad',
+          '.partner-links',
+          '.sponsored-links',
+          '[data-ad-type="affiliate"]',
           '.textads',
           '.text-ad',
           '.textAd',
