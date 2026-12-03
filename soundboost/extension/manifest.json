@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SoundBoost by TEAM X",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Amplify volume up to 600% on any Safari website with anti-clipping limiter, Bass Boost, Voice Clarity, and Mono mode.",
   "icons": {
     "16": "icons/icon-16.png",
@@ -21,9 +21,17 @@
     }
   },
   "permissions": [
+    "scripting",
     "storage",
-    "activeTab"
+    "activeTab",
+    "tabs"
   ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -35,6 +43,16 @@
       ],
       "run_at": "document_start",
       "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "scripts/soundboost-main.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ]
 }

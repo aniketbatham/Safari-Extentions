@@ -30,6 +30,11 @@ test('manifest.json is valid MV3 with icons, popup, and content script', () => {
       assert.ok(fs.existsSync(path.join(EXT_DIR, jsFile)), `Missing script: ${jsFile}`);
     }
   }
+
+  const exposed = manifest.web_accessible_resources?.flatMap((r) => r.resources) || [];
+  assert.ok(exposed.includes('scripts/soundboost-main.js'));
+  assert.ok(fs.existsSync(path.join(EXT_DIR, 'scripts/soundboost-main.js')));
+  assert.ok(fs.existsSync(path.join(EXT_DIR, manifest.background.service_worker)));
 });
 
 test('clampGain and normalizeProfile sanitize out-of-range settings', () => {

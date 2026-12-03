@@ -75,11 +75,11 @@
 
       const gain = ctx.createGain();
       const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -6;
-      comp.knee.value = 12;
-      comp.ratio.value = 12;
-      comp.attack.value = 0.003;
-      comp.release.value = 0.15;
+      comp.threshold.value = -0.8;
+      comp.knee.value = 0;
+      comp.ratio.value = 20;
+      comp.attack.value = 0.001;
+      comp.release.value = 0.08;
 
       source.connect(bass);
       bass.connect(voice);
@@ -102,7 +102,8 @@
     graph.bass.gain.setTargetAtTime(profile.bassBoost ? 6.5 : 0, now, 0.02);
     graph.voice.gain.setTargetAtTime(profile.voiceClarity ? 5.5 : 0, now, 0.02);
     const limitOn = profile.limiter && profile.gainPercent > 100;
-    graph.comp.ratio.setTargetAtTime(limitOn ? 12 : 1, now, 0.02);
+    graph.comp.ratio.setTargetAtTime(limitOn ? 20 : 1, now, 0.015);
+    graph.comp.threshold.setTargetAtTime(limitOn ? -0.8 : 0, now, 0.015);
     try {
       const maxCh = graph.ctx.destination.maxChannelCount || 2;
       graph.ctx.destination.channelCount = profile.mono ? 1 : Math.min(2, maxCh);

@@ -23,6 +23,7 @@
   let activeTabId = null;
   let activeHost = '';
   let mediaCount = 0;
+  let ctxState = 'idle';
   let scope = 'site'; // 'site' | 'global'
   let settings = core.normalizeSettings(core.DEFAULT_SETTINGS);
 
@@ -53,7 +54,11 @@
     }
 
     els.mediaPill.textContent =
-      mediaCount > 0 ? `${mediaCount} media` : 'No media';
+      ctxState === 'suspended'
+        ? 'Tap page'
+        : mediaCount > 0
+          ? `${mediaCount} media`
+          : 'No media';
   }
 
   function updateProfile(patch) {
@@ -117,6 +122,7 @@
               if (ext.runtime.lastError || !resp) return;
               if (resp.hostname) activeHost = resp.hostname;
               mediaCount = Number(resp.mediaCount) || 0;
+              ctxState = String(resp.ctxState || 'idle');
               render();
             });
           } catch {
