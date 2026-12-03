@@ -170,7 +170,7 @@
         window.open('teamx-share://share');
       }
       setTimeout(() => {
-        els.shareFeedback.textContent = '160+ Network Rules';
+        els.shareFeedback.textContent = '170+ Stealth Rules';
       }, 2500);
       return;
     } catch {

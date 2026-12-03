@@ -6,6 +6,8 @@
   if (!ext || !core) return;
 
   const STYLE_ID = 'teamx-cosmetic-style';
+  // High-precision selectors avoiding generic bait classes (.adsbox, .ad-banner)
+  // so anti-adblock bait checks still measure non-zero dimensions.
   const AD_SELECTORS = [
     'ins.adsbygoogle',
     'iframe[src*="doubleclick.net"]',
@@ -35,6 +37,9 @@
     '.ezoic-ad',
     '.freestar-adslot',
     '.connatix-player',
+    '.fc-ab-root',
+    '#adblock-modal',
+    '.adblock-overlay',
   ];
 
   let activeSelectors = AD_SELECTORS;
@@ -42,9 +47,27 @@
 
   let enabled = true;
   let observer = null;
+  let countTimer = null;
 
   function buildCss(selectors) {
     return `${selectors.join(',\n')} {\n  display: none !important;\n}`;
+  }
+
+  function injectStealthScript() {
+    if (document.getElementById('teamx-stealth-loader')) return;
+    try {
+      const target = document.head || document.documentElement;
+      if (!target) return;
+      const script = document.createElement('script');
+      script.id = 'teamx-stealth-loader';
+      script.src = ext.runtime.getURL('scripts/anti-adblock-main.js');
+      script.async = false;
+      script.onload = () => script.remove();
+      script.onerror = () => script.remove();
+      target.appendChild(script);
+    } catch {
+      // Also injected via background scripting.executeScript
+    }
   }
 
   function reportBlocked(count) {
@@ -54,7 +77,14 @@
         void ext.runtime.lastError;
       });
     } catch {
-      // Ignore messaging errors
+      // Ignore
+    }
+  }
+
+  function unlockBodyScrollIfBlockedByWall() {
+    if (document.querySelector('.fc-ab-root, #adblock-modal, .adblock-overlay')) {
+      if (document.documentElement) document.documentElement.style.overflow = '';
+      if (document.body) document.body.style.overflow = '';
     }
   }
 
@@ -70,12 +100,25 @@
           newlyHidden += 1;
         }
       }
+      unlockBodyScrollIfBlockedByWall();
     } catch {
       // Ignore invalid selector edge cases
     }
     if (newlyHidden > 0) {
       reportBlocked(newlyHidden);
     }
+  }
+
+  function scheduleIdleScan() {
+    if (!enabled || countTimer) return;
+    countTimer = setTimeout(() => {
+      countTimer = null;
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(scanAndCountHiddenAds, { timeout: 1000 });
+      } else {
+        scanAndCountHiddenAds();
+      }
+    }, 1200);
   }
 
   function applyCosmeticCss(shouldEnable) {
@@ -86,27 +129,24 @@
       return;
     }
     const cssText = buildCss(activeSelectors);
+    const target = document.head || document.documentElement;
+    if (!target) return;
+
     if (!existing) {
       const style = document.createElement('style');
       style.id = STYLE_ID;
       style.textContent = cssText;
-      (document.documentElement || document.head || document).appendChild(style);
+      target.appendChild(style);
     } else if (existing.textContent !== cssText) {
       existing.textContent = cssText;
     }
-    scanAndCountHiddenAds();
+    scheduleIdleScan();
   }
 
   function startObserver() {
     if (observer || !document.documentElement) return;
-    let scheduled = false;
     observer = new MutationObserver(() => {
-      if (!enabled || scheduled) return;
-      scheduled = true;
-      setTimeout(() => {
-        scheduled = false;
-        scanAndCountHiddenAds();
-      }, 300);
+      if (enabled) scheduleIdleScan();
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }
@@ -116,9 +156,12 @@
     activeSelectors = [...AD_SELECTORS, ...settings.remoteCosmeticSelectors];
     const shouldEnable =
       core.shouldBlockOnPage(settings, location.hostname) && settings.cosmeticFiltering;
+    if (shouldEnable) injectStealthScript();
     applyCosmeticCss(shouldEnable);
     if (shouldEnable) startObserver();
   }
+
+  injectStealthScript();
 
   ext.storage.local.get(core.DEFAULT_SETTINGS, (stored) => {
     if (ext.runtime && ext.runtime.lastError) return;
@@ -126,7 +169,7 @@
   });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scanAndCountHiddenAds, { once: true });
+    document.addEventListener('DOMContentLoaded', scheduleIdleScan, { once: true });
   }
 
   if (ext.storage && ext.storage.onChanged) {

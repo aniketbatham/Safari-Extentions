@@ -113,5 +113,15 @@
   { "id": 112, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||youtube.com/api/stats/atr", "resourceTypes": ["xmlhttprequest", "ping", "other"] } },
   { "id": 113, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||youtube.com/pcs/activeview", "resourceTypes": ["xmlhttprequest", "ping", "image", "other"] } },
   { "id": 114, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||googleads.g.doubleclick.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "media", "ping", "other"] } },
-  { "id": 115, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||static.doubleclick.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"] } }
+  { "id": 115, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||static.doubleclick.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"] } },
+  { "id": 116, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||getadmiral.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "ping", "other"] } },
+  { "id": 117, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||fundingchoicesmessages.google.com^", "resourceTypes": ["script", "xmlhttprequest", "sub_frame", "other"] } },
+  { "id": 118, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adclick.g.doubleclick.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "ping", "other"] } },
+  { "id": 119, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||tpc.googlesyndication.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"] } },
+  { "id": 120, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||partner.googleadservices.com^", "resourceTypes": ["script", "xmlhttprequest", "other"] } },
+  { "id": 121, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||adsymptotic.com^", "resourceTypes": ["script", "image", "xmlhttprequest", "other"] } },
+  { "id": 122, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||an.yandex.ru^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "other"] } },
+  { "id": 123, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||ads.twitch.tv^", "resourceTypes": ["script", "xmlhttprequest", "media", "other"] } },
+  { "id": 124, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||spade.twitch.tv^", "resourceTypes": ["xmlhttprequest", "ping", "other"] } },
+  { "id": 125, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||s0.2mdn.net^", "resourceTypes": ["script", "image", "xmlhttprequest", "sub_frame", "media", "other"] } }
 ]

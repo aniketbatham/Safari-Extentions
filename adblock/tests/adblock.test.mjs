@@ -38,9 +38,11 @@ test('manifest.json is valid MV3 with DNR rulesets, icons, and scripts', () => {
   const exposedResources = manifest.web_accessible_resources?.flatMap((r) => r.resources) || [];
   assert.ok(exposedResources.includes('scripts/youtube-main.js'));
   assert.ok(exposedResources.includes('scripts/spotify-main.js'));
+  assert.ok(exposedResources.includes('scripts/anti-adblock-main.js'));
   assert.ok(fs.existsSync(path.join(EXT_DIR, 'scripts/youtube-main.js')));
   assert.ok(fs.existsSync(path.join(EXT_DIR, 'scripts/spotify-main.js')));
   assert.ok(fs.existsSync(path.join(EXT_DIR, 'scripts/spotify-cosmetic.js')));
+  assert.ok(fs.existsSync(path.join(EXT_DIR, 'scripts/anti-adblock-main.js')));
 
   const allRuleIds = new Set();
   for (const res of manifest.declarative_net_request.rule_resources) {

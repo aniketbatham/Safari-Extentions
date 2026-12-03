@@ -1,6 +1,7 @@
 {
-  "adblockVersion": "1.2.0",
+  "adblockVersion": "1.3.0",
   "darkModeVersion": "1.1.0",
+  "soundBoostVersion": "1.0.1",
   "downloadUrl": "https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Safari-Extensions.zip",
-  "notes": "Expanded YouTube & Spotify ad blocking + automatic filter updates"
+  "notes": "Stealth anti-adblock surrogates, 170+ rules, faster YouTube engine, and SoundBoost v1.0.1"
 }

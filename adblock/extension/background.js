@@ -181,7 +181,23 @@
         void checkForRemoteUpdates(false);
 
         const url = tab?.url || changeInfo.url || '';
-        if (ext.scripting && ext.scripting.executeScript) {
+        if (ext.scripting && ext.scripting.executeScript && /^https?:\/\//i.test(url)) {
+          try {
+            ext.scripting.executeScript(
+              {
+                target: { tabId },
+                world: 'MAIN',
+                injectImmediately: true,
+                files: ['scripts/anti-adblock-main.js'],
+              },
+              () => {
+                void ext.runtime.lastError;
+              }
+            );
+          } catch {
+            // Ignore if scripting world:MAIN is unavailable
+          }
+
           if (url.includes('youtube.com/')) {
             try {
               ext.scripting.executeScript(

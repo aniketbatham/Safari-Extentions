@@ -43,8 +43,9 @@
   let active = true;
   let wasAdPlaying = false;
   let preAdMuted = false;
-  let observer = null;
-  let skipTimer = null;
+  let rootObserver = null;
+  let playerObserver = null;
+  let adFastTimer = null;
 
   function reportBlocked(count) {
     if (!count || count <= 0) return;
@@ -53,22 +54,24 @@
         void ext.runtime.lastError;
       });
     } catch {
-      // Ignore send errors
+      // Ignore
     }
   }
 
   function injectMainWorldScript() {
     if (document.getElementById('teamx-yt-main-loader')) return;
     try {
+      const target = document.head || document.documentElement;
+      if (!target) return;
       const script = document.createElement('script');
       script.id = 'teamx-yt-main-loader';
       script.src = ext.runtime.getURL('scripts/youtube-main.js');
       script.async = false;
       script.onload = () => script.remove();
       script.onerror = () => script.remove();
-      (document.head || document.documentElement).appendChild(script);
+      target.appendChild(script);
     } catch {
-      // Ignore if CSP blocks inline script tag; background scripting.executeScript also injects it
+      // Background scripting.executeScript also injects
     }
   }
 
@@ -84,10 +87,12 @@
       return;
     }
     if (!existing) {
+      const target = document.head || document.documentElement;
+      if (!target) return;
       const style = document.createElement('style');
       style.id = STYLE_ID;
       style.textContent = YT_COSMETIC_CSS;
-      (document.documentElement || document.head || document).appendChild(style);
+      target.appendChild(style);
     }
   }
 
@@ -102,22 +107,35 @@
     }
   }
 
-  function trySkipActiveVideoAd() {
-    if (!active) return;
+  function startAdFastLoop() {
+    if (adFastTimer) return;
+    adFastTimer = setInterval(checkPlayerAdState, 110);
+  }
 
-    // Remove anti-adblock dialog backdrop if present and resume playback
+  function stopAdFastLoop() {
+    if (adFastTimer) {
+      clearInterval(adFastTimer);
+      adFastTimer = null;
+    }
+  }
+
+  function checkPlayerAdState() {
+    if (!active) {
+      stopAdFastLoop();
+      return;
+    }
+
     const enforcement = document.querySelector('ytd-enforcement-message-view-model');
     if (enforcement) {
-      const dialog = enforcement.closest('tp-yt-paper-dialog');
-      if (dialog) dialog.remove();
+      enforcement.closest('tp-yt-paper-dialog')?.remove();
       document.querySelectorAll('tp-yt-iron-overlay-backdrop').forEach((b) => b.remove());
       const v = document.querySelector('video');
-      if (v && v.paused) {
-        v.play().catch(() => {});
-      }
+      if (v && v.paused) v.play().catch(() => {});
     }
 
     const player = document.querySelector('.html5-video-player');
+    attachPlayerObserver(player);
+
     const isAdPlaying = Boolean(
       player &&
         (player.classList.contains('ad-showing') ||
@@ -128,6 +146,7 @@
     const video = (player && player.querySelector('video')) || document.querySelector('video.html5-main-video');
 
     if (isAdPlaying) {
+      startAdFastLoop();
       if (!wasAdPlaying && video) {
         preAdMuted = video.muted;
         reportBlocked(1);
@@ -162,9 +181,12 @@
           break;
         }
       }
-    } else if (wasAdPlaying && video) {
-      try { video.playbackRate = 1; } catch {}
-      video.muted = preAdMuted;
+    } else {
+      stopAdFastLoop();
+      if (wasAdPlaying && video) {
+        try { video.playbackRate = 1; } catch {}
+        video.muted = preAdMuted;
+      }
     }
 
     wasAdPlaying = isAdPlaying;
@@ -175,20 +197,29 @@
     }
   }
 
-  function startObserver() {
-    if (observer || !document.documentElement) return;
-    observer = new MutationObserver(() => {
-      if (active) trySkipActiveVideoAd();
+  function attachPlayerObserver(player) {
+    if (!player || playerObserver) return;
+    playerObserver = new MutationObserver(() => {
+      if (active) checkPlayerAdState();
     });
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
+    playerObserver.observe(player, {
       attributes: true,
       attributeFilter: ['class'],
     });
-    if (!skipTimer) {
-      skipTimer = setInterval(trySkipActiveVideoAd, 100);
-    }
+  }
+
+  function startRootObserver() {
+    if (rootObserver || !document.documentElement) return;
+    let scheduled = false;
+    rootObserver = new MutationObserver(() => {
+      if (!active || scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        checkPlayerAdState();
+      });
+    });
+    rootObserver.observe(document.documentElement, { childList: true, subtree: true });
   }
 
   function evaluateSettings(rawSettings) {
@@ -198,8 +229,10 @@
     syncMainWorld(shouldEnable);
     ensureStyle(shouldEnable);
     if (shouldEnable) {
-      startObserver();
-      trySkipActiveVideoAd();
+      startRootObserver();
+      checkPlayerAdState();
+    } else {
+      stopAdFastLoop();
     }
   }
 
@@ -216,8 +249,10 @@
 
   window.addEventListener('yt-navigate-finish', () => {
     if (active) {
+      playerObserver?.disconnect();
+      playerObserver = null;
       ensureStyle(true);
-      trySkipActiveVideoAd();
+      checkPlayerAdState();
     }
   });
 

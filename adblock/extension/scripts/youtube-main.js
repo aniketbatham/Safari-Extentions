@@ -42,11 +42,15 @@
     for (const key of AD_KEYS) {
       if (Object.prototype.hasOwnProperty.call(obj, key)) {
         const val = obj[key];
-        count += Array.isArray(val) ? Math.max(1, val.length) : 1;
-        try {
-          delete obj[key];
-        } catch {
-          try { obj[key] = Array.isArray(val) ? [] : undefined; } catch {}
+        const hadItems = Array.isArray(val) ? val.length > 0 : Boolean(val);
+        if (hadItems) {
+          count += Array.isArray(val) ? val.length : 1;
+        }
+        // Replacing arrays with [] avoids breaking YouTube player checks expecting arrays
+        if (Array.isArray(val)) {
+          try { obj[key] = []; } catch {}
+        } else {
+          try { delete obj[key]; } catch {}
         }
       }
     }
@@ -88,14 +92,13 @@
   trapGlobal('ytInitialPlayerResponse');
   trapGlobal('ytInitialData');
 
-  // Intercept YouTube player/next fetch responses & ad_break requests
   const origFetch = window.fetch;
   if (typeof origFetch === 'function') {
     window.fetch = async function (...args) {
       const reqUrl = typeof args[0] === 'string' ? args[0] : args[0]?.url || '';
       if (enabled && reqUrl.includes('/youtubei/v1/player/ad_break')) {
         notifyBlocked(1);
-        return new Response('{}', {
+        return new Response('{"adPlacements":[],"playerAds":[]}', {
           status: 200,
           statusText: 'OK',
           headers: { 'Content-Type': 'application/json' },
@@ -114,7 +117,10 @@
         ) {
           const clone = response.clone();
           const text = await clone.text();
-          if (text && (text.includes('adPlacements') || text.includes('playerAds') || text.includes('adSlots'))) {
+          if (
+            text.length > 150 &&
+            (text.includes('"adPlacements"') || text.includes('"playerAds"') || text.includes('"adSlots"'))
+          ) {
             const data = JSON.parse(text);
             const stripped = stripAds(data);
             if (stripped > 0) {
@@ -128,30 +134,29 @@
           }
         }
       } catch {
-        // Fall back to original response on any parse error
+        // Fall back to original response
       }
       return response;
     };
   }
 
-  // Intercept Response.prototype.json in case player calls .json() directly
   const origJson = Response.prototype.json;
   Response.prototype.json = async function (...args) {
     const data = await origJson.apply(this, args);
-    if (enabled && data && typeof data === 'object') {
+    if (enabled && data && typeof data === 'object' && (data.adPlacements || data.playerAds || data.adSlots)) {
       const stripped = stripAds(data);
       if (stripped > 0) notifyBlocked(stripped);
     }
     return data;
   };
 
-  // Intercept JSON.parse for YouTube XHR/inline payloads containing ad keys
   const origJsonParse = JSON.parse;
   JSON.parse = function (text, reviver) {
     const parsed = origJsonParse.call(this, text, reviver);
     if (
       enabled &&
       typeof text === 'string' &&
+      text.length > 200 &&
       (text.includes('"adPlacements"') || text.includes('"playerAds"') || text.includes('"adSlots"'))
     ) {
       const stripped = stripAds(parsed);

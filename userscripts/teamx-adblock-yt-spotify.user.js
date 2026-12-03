@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.2.1
-// @description  Blocks & skips ads on YouTube, Spotify Web Player (open.spotify.com), and common ad containers across the web via Safari Userscripts.
+// @version      1.3.0
+// @description  Stealth, fast ad blocker for YouTube, Spotify Web Player (open.spotify.com), and web pages with anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
 // @match        http://*/*
@@ -15,6 +15,30 @@
 
 (function () {
   'use strict';
+
+  // 0. Stealth anti-adblock surrogates
+  const setFlag = (k, v) => {
+    try {
+      if (!Object.prototype.hasOwnProperty.call(window, k)) {
+        Object.defineProperty(window, k, { configurable: true, enumerable: true, get: () => v, set: () => {} });
+      }
+    } catch {}
+  };
+  setFlag('canRunAds', true);
+  setFlag('isAdBlockActive', false);
+  setFlag('adBlockDetected', false);
+  setFlag('noAdBlock', true);
+  const noopDetector = {
+    on(d, fn) { if (!d && typeof fn === 'function') setTimeout(() => { try { fn(); } catch {} }, 0); return this; },
+    onDetected() { return this; },
+    onNotDetected(fn) { if (typeof fn === 'function') setTimeout(() => { try { fn(); } catch {} }, 0); return this; },
+    check() { return false; },
+    emitEvent() { return this; },
+    clearEvent() {},
+    setOption() { return this; },
+  };
+  setFlag('blockAdBlock', noopDetector);
+  setFlag('fuckAdBlock', noopDetector);
 
   const host = (location.hostname || '').toLowerCase();
   const isYouTube = host === 'youtube.com' || host.endsWith('.youtube.com');
@@ -37,7 +61,10 @@
     '[data-ad-slot],',
     '[data-ad-unit],',
     '[data-google-query-id],',
-    '[aria-label="Advertisement"] {',
+    '[aria-label="Advertisement"],',
+    '.fc-ab-root,',
+    '#adblock-modal,',
+    '.adblock-overlay {',
     '  display: none !important;',
     '}',
   ].join('\n');
@@ -65,7 +92,7 @@
 
   injectCss('teamx-us-cosmetic', GENERAL_CSS);
 
-  // 2. YouTube Ad Blocker (player JSON stripping + fast auto-skip)
+  // 2. YouTube Ad Blocker (event-driven + zero-idle CPU)
   if (isYouTube) {
     const YT_AD_KEYS = [
       'adPlacements',
@@ -87,7 +114,9 @@
       }
       for (const k of YT_AD_KEYS) {
         if (Object.prototype.hasOwnProperty.call(obj, k)) {
-          try { delete obj[k]; } catch { try { obj[k] = []; } catch {} }
+          const val = obj[k];
+          if (Array.isArray(val)) { try { obj[k] = []; } catch {} }
+          else { try { delete obj[k]; } catch {} }
         }
       }
       if (obj.playerResponse) stripYtAds(obj.playerResponse, visited);
@@ -112,14 +141,14 @@
       window.fetch = async function (...args) {
         const url = typeof args[0] === 'string' ? args[0] : args[0]?.url || '';
         if (url.includes('/youtubei/v1/player/ad_break')) {
-          return new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+          return new Response('{"adPlacements":[],"playerAds":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } });
         }
         const res = await origFetch.apply(this, args);
         try {
           if (url.includes('/youtubei/v1/player') || url.includes('/youtubei/v1/next')) {
             const clone = res.clone();
             const txt = await clone.text();
-            if (txt.includes('adPlacements') || txt.includes('playerAds') || txt.includes('adSlots')) {
+            if (txt.length > 150 && (txt.includes('"adPlacements"') || txt.includes('"playerAds"') || txt.includes('"adSlots"'))) {
               const data = JSON.parse(txt);
               stripYtAds(data);
               return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: res.headers });
@@ -145,19 +174,26 @@
 
     let wasAd = false;
     let preMuted = false;
+    let fastTimer = null;
+    let playerObs = null;
 
-    setInterval(() => {
+    const checkYt = () => {
       const enforcement = document.querySelector('ytd-enforcement-message-view-model');
       if (enforcement) {
         enforcement.closest('tp-yt-paper-dialog')?.remove();
         document.querySelectorAll('tp-yt-iron-overlay-backdrop').forEach((b) => b.remove());
       }
       const player = document.querySelector('.html5-video-player');
+      if (player && !playerObs) {
+        playerObs = new MutationObserver(checkYt);
+        playerObs.observe(player, { attributes: true, attributeFilter: ['class'] });
+      }
       const isAd = Boolean(
         player && (player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting'))
       );
       const video = (player && player.querySelector('video')) || document.querySelector('video.html5-main-video');
       if (isAd && video) {
+        if (!fastTimer) fastTimer = setInterval(checkYt, 110);
         if (!wasAd) preMuted = video.muted;
         video.muted = true;
         try { video.playbackRate = 16; } catch {}
@@ -166,12 +202,32 @@
         }
         const skipBtn = document.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern, button[id^="skip-button"]');
         if (skipBtn) skipBtn.click();
-      } else if (wasAd && video) {
-        try { video.playbackRate = 1; } catch {}
-        video.muted = preMuted;
+      } else {
+        if (fastTimer) { clearInterval(fastTimer); fastTimer = null; }
+        if (wasAd && video) {
+          try { video.playbackRate = 1; } catch {}
+          video.muted = preMuted;
+        }
       }
       wasAd = isAd;
-    }, 100);
+    };
+
+    const startRootObs = () => {
+      if (!document.documentElement) return;
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; checkYt(); });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    };
+    if (document.documentElement) startRootObs();
+    else document.addEventListener('DOMContentLoaded', startRootObs, { once: true });
+    window.addEventListener('yt-navigate-finish', () => {
+      playerObs?.disconnect();
+      playerObs = null;
+      checkYt();
+    });
   }
 
   // 3. Spotify Web Player Ad Blocker
