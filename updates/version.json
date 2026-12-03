@@ -1,7 +1,7 @@
 {
-  "adblockVersion": "1.5.7",
+  "adblockVersion": "1.5.8",
   "darkModeVersion": "1.1.0",
   "soundBoostVersion": "1.0.1",
   "downloadUrl": "https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Safari-Extensions.zip",
-  "notes": "445+ stealth rules (100% Blockify 60-network coverage + d3ward & turtlecute tests), zero-copy YouTube engine & popunder shield"
+  "notes": "455+ stealth rules (full image/sub_frame probe coverage, PostHog EU, IMA SDK, Tapad, CleverTap, Crypto-Loot & App-Measurement), YouTube/Spotify & popunder shield"
 }

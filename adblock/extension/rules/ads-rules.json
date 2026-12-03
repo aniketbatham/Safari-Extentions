@@ -32,7 +32,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -50,7 +51,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -68,7 +70,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -150,7 +153,8 @@
         "xmlhttprequest",
         "sub_frame",
         "media",
-        "other"
+        "other",
+        "ping"
       ]
     }
   },
@@ -168,7 +172,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -186,7 +191,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -203,7 +209,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -221,7 +229,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -239,7 +248,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -257,7 +267,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -275,7 +286,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -293,7 +305,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -310,7 +323,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -328,7 +343,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -345,7 +361,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -363,7 +381,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -380,7 +399,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -397,7 +418,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -414,7 +437,9 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -432,7 +457,8 @@
         "xmlhttprequest",
         "sub_frame",
         "media",
-        "other"
+        "other",
+        "ping"
       ]
     }
   },
@@ -449,7 +475,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -466,7 +494,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -483,7 +513,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -500,7 +532,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -517,7 +551,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -533,7 +569,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -549,7 +588,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -565,7 +607,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -582,7 +627,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -599,7 +646,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -615,7 +664,10 @@
         "script",
         "image",
         "xmlhttprequest",
-        "other"
+        "other",
+        "sub_frame",
+        "media",
+        "ping"
       ]
     }
   },
@@ -631,7 +683,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -647,7 +702,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -664,7 +722,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -681,7 +741,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -698,7 +760,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -716,7 +780,8 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "media"
       ]
     }
   },
@@ -733,7 +798,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -750,7 +817,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -767,7 +836,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -784,7 +855,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -801,7 +874,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -818,7 +893,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -835,7 +912,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -851,7 +930,10 @@
         "script",
         "image",
         "xmlhttprequest",
-        "other"
+        "other",
+        "sub_frame",
+        "media",
+        "ping"
       ]
     }
   },
@@ -868,7 +950,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -885,7 +969,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -902,7 +988,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -919,7 +1007,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -936,7 +1026,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -953,7 +1045,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -970,7 +1064,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -987,7 +1083,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1004,7 +1102,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1021,7 +1121,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1070,7 +1172,9 @@
         "ping",
         "image",
         "script",
-        "other"
+        "other",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1087,7 +1191,9 @@
         "media",
         "image",
         "script",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1102,7 +1208,11 @@
       "resourceTypes": [
         "media",
         "xmlhttprequest",
-        "other"
+        "other",
+        "script",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1118,7 +1228,10 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1133,7 +1246,11 @@
       "resourceTypes": [
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "image",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1148,7 +1265,11 @@
       "resourceTypes": [
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "image",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1179,7 +1300,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1196,7 +1320,9 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1211,7 +1337,11 @@
       "resourceTypes": [
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "image",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1228,7 +1358,9 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1245,7 +1377,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1262,7 +1396,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1279,7 +1415,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1296,7 +1434,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1313,7 +1453,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1330,7 +1472,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1347,7 +1491,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1364,7 +1510,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1381,7 +1529,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1398,7 +1548,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1415,7 +1567,9 @@
         "image",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1432,7 +1586,9 @@
         "image",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1449,7 +1605,9 @@
         "image",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1466,7 +1624,9 @@
         "image",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1483,7 +1643,9 @@
         "image",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1500,7 +1662,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1516,7 +1680,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1532,7 +1699,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1548,7 +1718,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1564,7 +1737,10 @@
         "script",
         "image",
         "sub_frame",
-        "other"
+        "other",
+        "xmlhttprequest",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1580,7 +1756,10 @@
         "script",
         "image",
         "xmlhttprequest",
-        "other"
+        "other",
+        "sub_frame",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1597,7 +1776,9 @@
         "image",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1614,7 +1795,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1631,7 +1814,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1648,7 +1833,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1665,7 +1852,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1682,7 +1871,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1699,7 +1890,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1716,7 +1909,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1733,7 +1928,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1749,7 +1946,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1765,7 +1965,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1781,7 +1984,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1797,7 +2003,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1813,7 +2022,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1829,7 +2041,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1845,7 +2060,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -1926,7 +2144,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1943,7 +2163,9 @@
         "xmlhttprequest",
         "sub_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -1959,7 +2181,10 @@
         "script",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "image",
+        "media",
+        "ping"
       ]
     }
   },
@@ -1976,7 +2201,9 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -1993,7 +2220,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -2008,7 +2237,11 @@
       "resourceTypes": [
         "script",
         "xmlhttprequest",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "media",
+        "ping"
       ]
     }
   },
@@ -2024,7 +2257,10 @@
         "script",
         "image",
         "xmlhttprequest",
-        "other"
+        "other",
+        "sub_frame",
+        "media",
+        "ping"
       ]
     }
   },
@@ -2041,7 +2277,9 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "media",
+        "ping"
       ]
     }
   },
@@ -2057,7 +2295,10 @@
         "script",
         "xmlhttprequest",
         "media",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -2072,7 +2313,11 @@
       "resourceTypes": [
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "image",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -2090,7 +2335,8 @@
         "xmlhttprequest",
         "sub_frame",
         "media",
-        "other"
+        "other",
+        "ping"
       ]
     }
   },
@@ -2108,7 +2354,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2126,7 +2374,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2144,7 +2394,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2162,7 +2414,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2180,7 +2434,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2198,7 +2454,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2216,7 +2474,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2234,7 +2494,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2252,7 +2514,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2270,7 +2534,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2288,7 +2554,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2306,7 +2574,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2324,7 +2594,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2342,7 +2614,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -2360,7 +2634,9 @@
         "sub_frame",
         "main_frame",
         "ping",
-        "other"
+        "other",
+        "image",
+        "media"
       ]
     }
   },
@@ -3799,7 +4075,10 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "media"
       ]
     }
   },
@@ -4057,6 +4336,44 @@
     },
     "condition": {
       "urlFilter": "||rayjump.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "media",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 228,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||crypto-loot.org^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "media",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 229,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||webview.unityads.unity3d.com^",
       "resourceTypes": [
         "script",
         "image",

@@ -12,7 +12,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -29,7 +30,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -46,7 +48,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -63,7 +66,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -79,7 +83,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -95,7 +101,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -111,7 +119,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -128,7 +138,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -145,7 +156,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -162,7 +174,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -179,7 +192,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -196,7 +210,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -213,7 +228,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -230,7 +246,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -278,7 +295,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -294,7 +312,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -310,7 +330,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -326,7 +348,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -342,7 +366,9 @@
         "script",
         "image",
         "xmlhttprequest",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -359,7 +385,8 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "ping"
       ]
     }
   },
@@ -376,7 +403,8 @@
         "image",
         "xmlhttprequest",
         "sub_frame",
-        "other"
+        "other",
+        "ping"
       ]
     }
   },
@@ -393,7 +421,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -409,7 +438,9 @@
         "script",
         "image",
         "xmlhttprequest",
-        "other"
+        "other",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -425,7 +456,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -441,7 +474,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -457,7 +492,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -473,7 +510,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -489,7 +528,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -505,7 +546,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -521,7 +564,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -537,7 +582,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -553,7 +600,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -569,7 +618,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -585,7 +636,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -600,7 +653,10 @@
       "resourceTypes": [
         "script",
         "xmlhttprequest",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -615,7 +671,10 @@
       "resourceTypes": [
         "script",
         "xmlhttprequest",
-        "other"
+        "other",
+        "image",
+        "sub_frame",
+        "ping"
       ]
     }
   },
@@ -632,7 +691,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -648,7 +708,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -664,7 +726,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -680,7 +744,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -697,7 +763,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -713,7 +780,9 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "sub_frame"
       ]
     }
   },
@@ -729,7 +798,9 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "script",
+        "sub_frame"
       ]
     }
   },
@@ -746,7 +817,8 @@
         "sub_frame",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image"
       ]
     }
   },
@@ -762,7 +834,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -778,7 +852,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -794,7 +870,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -810,7 +888,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -826,7 +906,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -842,7 +924,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -858,7 +942,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -874,7 +960,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -890,7 +978,9 @@
         "script",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "image",
+        "sub_frame"
       ]
     }
   },
@@ -3809,7 +3899,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -3826,7 +3917,8 @@
         "image",
         "xmlhttprequest",
         "ping",
-        "other"
+        "other",
+        "sub_frame"
       ]
     }
   },
@@ -3842,6 +3934,133 @@
         "script",
         "image",
         "xmlhttprequest",
+        "ping",
+        "other",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 1222,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||i.posthog.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1223,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||eu.i.posthog.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1224,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||tapad.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1225,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||clevertap-prod.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1226,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||app-measurement.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1227,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||trackcmp.net^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1228,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||app.appsflyer.com^",
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
         "ping",
         "other"
       ]
