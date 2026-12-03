@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundBoost by TEAM X</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="" class="brand-icon" width="26" height="26">
+        <div>
+          <h1 class="brand-title">SoundBoost</h1>
+          <p class="brand-sub">by TEAM X</p>
+        </div>
+      </div>
+      <span class="media-pill" id="mediaPill">Ready</span>
+    </header>
+
+    <section class="scope-card">
+      <div class="site-meta">
+        <span class="site-host" id="siteHost">Current site</span>
+        <div class="segmented" role="group" aria-label="Apply scope">
+          <button type="button" class="seg-btn is-active" data-scope="site">This Site</button>
+          <button type="button" class="seg-btn" data-scope="global">All Sites</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="boost-card">
+      <div class="boost-head">
+        <span class="boost-label">Amplification</span>
+        <span class="boost-readout" id="gainReadout">100%</span>
+      </div>
+      <input type="range" id="gainSlider" min="0" max="600" step="5" value="100" aria-label="Volume amplification percentage">
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="100">100%</button>
+        <button type="button" class="preset-btn" data-preset="150">150%</button>
+        <button type="button" class="preset-btn" data-preset="200">200%</button>
+        <button type="button" class="preset-btn" data-preset="300">300%</button>
+        <button type="button" class="preset-btn" data-preset="500">500%</button>
+      </div>
+    </section>
+
+    <section class="toggles-card">
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Anti-Clip Limiter</span>
+          <span class="toggle-desc">Prevents distortion at high boost</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="limiterToggle" checked aria-label="Anti-Clip Limiter">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Bass Boost</span>
+          <span class="toggle-desc">+6.5 dB low-frequency punch</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="bassToggle" aria-label="Bass Boost">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Voice Clarity</span>
+          <span class="toggle-desc">Boost speech for quiet lectures</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="voiceToggle" aria-label="Voice Clarity">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-title">Mono Audio</span>
+          <span class="toggle-desc">Combine left &amp; right channels</span>
+        </div>
+        <label class="switch switch-sm">
+          <input type="checkbox" id="monoToggle" aria-label="Mono Audio">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button type="button" class="share-btn" id="shareBtn">Share Extensions</button>
+      <button type="button" class="reset-btn" id="resetBtn">Reset 100%</button>
+    </footer>
+  </main>
+
+  <script src="../shared/soundboost-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

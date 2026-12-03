@@ -2,7 +2,8 @@
 
 Free, open-source extensions by **TEAM X**:
 1. **AdBlock by TEAM X (`v1.2.0`)** — Blocks YouTube video/banner ads, Spotify Web Player (`open.spotify.com`) ads, trackers, and web ads, with custom domain blocking and automatic filter updates.
-2. **Dark Mode by TEAM X** — Smart dark mode that skips already-dark websites and keeps photos/videos natural.
+2. **Dark Mode by TEAM X (`v1.1.0`)** — Smart dark mode that skips already-dark websites and keeps photos/videos natural.
+3. **SoundBoost by TEAM X (`v1.0.0`)** — Amplifies audio/video up to **600%** with anti-clipping limiter, Bass Boost, Voice Clarity, and Mono mode (`Cmd + Shift + B` in Userscripts).
 
 ---
 

@@ -41,6 +41,7 @@ build_and_install() {
 
 build_and_install "adblock" "AdBlock by TEAM X"
 build_and_install "darkmode" "Dark Mode by TEAM X"
+build_and_install "soundboost" "SoundBoost by TEAM X"
 
 echo ""
 echo "Done! Both apps are signed with your Apple ID and installed in /Applications."
