@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.5.4
+// @version      1.5.5
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -322,11 +322,19 @@
       'playerLegacyDesktopWatchAdsRenderer',
     ];
 
+    const YT_SKIP_KEYS = new Set([
+      'streamingData', 'formats', 'adaptiveFormats', 'thumbnails', 'thumbnail',
+      'runs', 'storyboards', 'captions', 'videoDetails', 'microformat', 'heatmap',
+      'colorInfo', 'playbackTracking', 'trackingParams',
+    ]);
+    const ytStripped = new WeakSet();
+
     function stripYtAds(obj, visited = new WeakSet(), depth = 0) {
-      if (!obj || typeof obj !== 'object' || depth > 14 || visited.has(obj)) return;
+      if (!obj || typeof obj !== 'object' || depth > 14 || visited.has(obj) || ytStripped.has(obj)) return;
       visited.add(obj);
       if (Array.isArray(obj)) {
         for (let i = 0; i < obj.length; i++) stripYtAds(obj[i], visited, depth + 1);
+        if (depth === 0) ytStripped.add(obj);
         return;
       }
       for (const k of YT_AD_KEYS) {
@@ -338,9 +346,12 @@
       }
       const keys = Object.keys(obj);
       for (let i = 0; i < keys.length; i++) {
-        const val = obj[keys[i]];
+        const k = keys[i];
+        if (YT_SKIP_KEYS.has(k)) continue;
+        const val = obj[k];
         if (val && typeof val === 'object') stripYtAds(val, visited, depth + 1);
       }
+      if (depth === 0) ytStripped.add(obj);
     }
 
     for (const prop of ['ytInitialPlayerResponse', 'ytInitialData']) {
@@ -363,21 +374,26 @@
         if (url.includes('/youtubei/v1/player/ad_break')) {
           return new Response('{"adPlacements":[],"playerAds":[]}', { status: 200, headers: { 'Content-Type': 'application/json' } });
         }
-        const res = await origFetch.apply(this, args);
-        try {
-          if (url.includes('/youtubei/v1/player') || url.includes('/youtubei/v1/next') || url.includes('/youtubei/v1/get_watch')) {
-            const clone = res.clone();
-            const txt = await clone.text();
-            if (txt.length > 150 && (txt.includes('"adPlacements"') || txt.includes('"playerAds"') || txt.includes('"adSlots"'))) {
-              const data = JSON.parse(txt);
-              stripYtAds(data);
-              return new Response(JSON.stringify(data), { status: res.status, statusText: res.statusText, headers: res.headers });
-            }
-          }
-        } catch {}
-        return res;
+        return origFetch.apply(this, args);
       };
     }
+
+    const origJson = Response.prototype.json;
+    Response.prototype.json = async function (...args) {
+      const data = await origJson.apply(this, args);
+      if (data && typeof data === 'object') stripYtAds(data);
+      return data;
+    };
+
+    const origJsonParse = JSON.parse;
+    JSON.parse = function (text, reviver) {
+      const parsed = origJsonParse.call(this, text, reviver);
+      if (typeof text === 'string' && text.length > 200 &&
+        (text.includes('"adPlacements"') || text.includes('"playerAds"') || text.includes('"adSlots"') || text.includes('"adBreakParams"'))) {
+        stripYtAds(parsed);
+      }
+      return parsed;
+    };
 
     const YT_CSS = [
       '#masthead-ad, #player-ads, ytd-ad-slot-renderer, ytd-companion-slot-renderer,',

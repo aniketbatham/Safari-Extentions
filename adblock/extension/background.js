@@ -66,28 +66,62 @@
       });
 
       if (settings.globalEnabled) {
+        const dynamicScopedRules = [
+          {
+            id: 9001,
+            priority: 1,
+            action: { type: 'block' },
+            condition: {
+              urlFilter: '||redirector.googlevideo.com^',
+              excludedInitiatorDomains: [
+                'youtube.com',
+                'www.youtube.com',
+                'm.youtube.com',
+                'music.youtube.com',
+                'youtu.be',
+                'youtube-nocookie.com',
+              ],
+              resourceTypes: ['script', 'image', 'xmlhttprequest', 'sub_frame', 'media', 'ping', 'other'],
+            },
+          },
+        ];
+        if (settings.blockTrackers) {
+          const metaExcludes = [
+            'instagram.com',
+            'www.instagram.com',
+            'facebook.com',
+            'www.facebook.com',
+            'threads.net',
+            'www.threads.net',
+            'messenger.com',
+          ];
+          dynamicScopedRules.push(
+            {
+              id: 9002,
+              priority: 1,
+              action: { type: 'block' },
+              condition: {
+                urlFilter: '||connect.facebook.net^',
+                excludedInitiatorDomains: metaExcludes,
+                resourceTypes: ['script', 'image', 'xmlhttprequest', 'sub_frame', 'ping', 'other'],
+              },
+            },
+            {
+              id: 9003,
+              priority: 1,
+              action: { type: 'block' },
+              condition: {
+                urlFilter: '||graph.facebook.com^',
+                excludedInitiatorDomains: metaExcludes,
+                resourceTypes: ['script', 'image', 'xmlhttprequest', 'sub_frame', 'ping', 'other'],
+              },
+            }
+          );
+        }
         try {
           await ext.declarativeNetRequest.updateDynamicRules({
-            removeRuleIds: [9001],
-            addRules: [
-              {
-                id: 9001,
-                priority: 1,
-                action: { type: 'block' },
-                condition: {
-                  urlFilter: '||redirector.googlevideo.com^',
-                  excludedInitiatorDomains: [
-                    'youtube.com',
-                    'www.youtube.com',
-                    'm.youtube.com',
-                    'music.youtube.com',
-                    'youtu.be',
-                    'youtube-nocookie.com',
-                  ],
-                  resourceTypes: ['script', 'image', 'xmlhttprequest', 'sub_frame', 'media', 'ping', 'other'],
-                },
-              },
-            ],
+            removeRuleIds: [9001, 9002, 9003],
+            addRules: dynamicScopedRules,
           });
         } catch {
           // Ignore if Safari version predates excludedInitiatorDomains

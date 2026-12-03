@@ -1,7 +1,7 @@
 {
-  "adblockVersion": "1.5.4",
+  "adblockVersion": "1.5.5",
   "darkModeVersion": "1.1.0",
   "soundBoostVersion": "1.0.1",
   "downloadUrl": "https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Safari-Extensions.zip",
-  "notes": "Zero-flash YouTube Next-track ad guard, companion/sidebar Sponsored card removal, 431 Safari-validated rules & popunder shield"
+  "notes": "Faster zero-copy YouTube/Next-track video loading, Meta/Instagram CDN exclusion, 431 Safari-validated rules & popunder shield"
 }

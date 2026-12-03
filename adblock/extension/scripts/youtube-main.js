@@ -14,6 +14,23 @@
     'linearAdSequenceRenderer',
     'playerLegacyDesktopWatchAdsRenderer',
   ];
+  const SKIP_KEYS = new Set([
+    'streamingData',
+    'formats',
+    'adaptiveFormats',
+    'thumbnails',
+    'thumbnail',
+    'runs',
+    'storyboards',
+    'captions',
+    'videoDetails',
+    'microformat',
+    'heatmap',
+    'colorInfo',
+    'playbackTracking',
+    'trackingParams',
+  ]);
+  const strippedObjects = new WeakSet();
   let enabled = true;
 
   function notifyBlocked(count) {
@@ -27,7 +44,7 @@
 
   function stripAds(obj, visited = new WeakSet(), depth = 0) {
     if (!enabled || !obj || typeof obj !== 'object' || depth > 14) return 0;
-    if (visited.has(obj)) return 0;
+    if (visited.has(obj) || strippedObjects.has(obj)) return 0;
     visited.add(obj);
 
     let count = 0;
@@ -36,6 +53,7 @@
       for (let i = 0; i < obj.length; i++) {
         count += stripAds(obj[i], visited, depth + 1);
       }
+      if (depth === 0) strippedObjects.add(obj);
       return count;
     }
 
@@ -57,11 +75,14 @@
 
     const keys = Object.keys(obj);
     for (let i = 0; i < keys.length; i++) {
-      const val = obj[keys[i]];
+      const k = keys[i];
+      if (SKIP_KEYS.has(k)) continue;
+      const val = obj[k];
       if (val && typeof val === 'object') {
         count += stripAds(val, visited, depth + 1);
       }
     }
+    if (depth === 0) strippedObjects.add(obj);
     return count;
   }
 
@@ -105,40 +126,7 @@
           headers: { 'Content-Type': 'application/json' },
         });
       }
-
-      const response = await origFetch.apply(this, args);
-      if (!enabled) return response;
-
-      try {
-        if (
-          reqUrl.includes('/youtubei/v1/player') ||
-          reqUrl.includes('/youtubei/v1/next') ||
-          reqUrl.includes('/youtubei/v1/get_watch') ||
-          reqUrl.includes('/youtubei/v1/browse') ||
-          reqUrl.includes('/get_video_info')
-        ) {
-          const clone = response.clone();
-          const text = await clone.text();
-          if (
-            text.length > 150 &&
-            (text.includes('"adPlacements"') || text.includes('"playerAds"') || text.includes('"adSlots"'))
-          ) {
-            const data = JSON.parse(text);
-            const stripped = stripAds(data);
-            if (stripped > 0) {
-              notifyBlocked(stripped);
-              return new Response(JSON.stringify(data), {
-                status: response.status,
-                statusText: response.statusText,
-                headers: response.headers,
-              });
-            }
-          }
-        }
-      } catch {
-        // Fall back to original response
-      }
-      return response;
+      return origFetch.apply(this, args);
     };
   }
 
