@@ -28,6 +28,20 @@
     'ytm-promoted-sparkles-web-renderer,',
     'ytd-enforcement-message-view-model,',
     'tp-yt-paper-dialog:has(ytd-enforcement-message-view-model),',
+    'yt-mealbar-promo-renderer,',
+    'ytmusic-mealbar-promo-renderer,',
+    'ytd-player-legacy-desktop-watch-ads-renderer,',
+    '#companion,',
+    '#secondary-inner > :has(ytd-ad-slot-renderer),',
+    '#secondary-inner > :has(ad-badge-view-model),',
+    '#secondary-inner > :has(yt-ad-badge-view-model),',
+    '#secondary-inner > :has(feed-ad-metadata-view-model),',
+    'ytd-item-section-renderer:has(ytd-ad-slot-renderer),',
+    'ytd-rich-item-renderer:has(ad-badge-view-model),',
+    'ytd-compact-video-renderer:has(ad-badge-view-model),',
+    'ad-badge-view-model,',
+    'yt-ad-badge-view-model,',
+    'feed-ad-metadata-view-model,',
     '.ytd-merch-shelf-renderer,',
     '.ytp-ad-module,',
     '.ytp-ad-overlay-slot,',
@@ -37,6 +51,13 @@
     '.ytp-ad-player-overlay-layout,',
     '.ytp-ad-action-interstitial {',
     '  display: none !important;',
+    '}',
+    '.html5-video-player.ad-showing video.html5-main-video,',
+    '.html5-video-player.ad-interrupting video.html5-main-video,',
+    '.html5-video-player.ad-showing .html5-video-container,',
+    '.html5-video-player.ad-interrupting .html5-video-container {',
+    '  opacity: 0 !important;',
+    '  visibility: hidden !important;',
     '}',
   ].join('\n');
 
@@ -247,6 +268,10 @@
     }
   });
 
+  window.addEventListener('yt-navigate-start', () => {
+    if (active) checkPlayerAdState();
+  });
+
   window.addEventListener('yt-navigate-finish', () => {
     if (active) {
       playerObserver?.disconnect();
@@ -255,6 +280,33 @@
       checkPlayerAdState();
     }
   });
+
+  // React instantly on media/next-track transitions so pre-rolls don't flash before the 110ms loop
+  document.addEventListener(
+    'durationchange',
+    (event) => {
+      if (active && event.target instanceof HTMLVideoElement) checkPlayerAdState();
+    },
+    true
+  );
+  document.addEventListener(
+    'play',
+    (event) => {
+      if (active && event.target instanceof HTMLVideoElement) checkPlayerAdState();
+    },
+    true
+  );
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!active || !(event.target instanceof Element)) return;
+      if (event.target.closest('.ytp-next-button, .ytp-prev-button, ytd-playlist-panel-video-renderer')) {
+        setTimeout(checkPlayerAdState, 20);
+        setTimeout(checkPlayerAdState, 80);
+      }
+    },
+    true
+  );
 
   injectMainWorldScript();
   ensureStyle(true);

@@ -25,8 +25,8 @@
     }
   }
 
-  function stripAds(obj, visited = new WeakSet()) {
-    if (!enabled || !obj || typeof obj !== 'object') return 0;
+  function stripAds(obj, visited = new WeakSet(), depth = 0) {
+    if (!enabled || !obj || typeof obj !== 'object' || depth > 14) return 0;
     if (visited.has(obj)) return 0;
     visited.add(obj);
 
@@ -34,7 +34,7 @@
 
     if (Array.isArray(obj)) {
       for (let i = 0; i < obj.length; i++) {
-        count += stripAds(obj[i], visited);
+        count += stripAds(obj[i], visited, depth + 1);
       }
       return count;
     }
@@ -55,11 +55,12 @@
       }
     }
 
-    if (obj.playerResponse && typeof obj.playerResponse === 'object') {
-      count += stripAds(obj.playerResponse, visited);
-    }
-    if (obj.response && typeof obj.response === 'object') {
-      count += stripAds(obj.response, visited);
+    const keys = Object.keys(obj);
+    for (let i = 0; i < keys.length; i++) {
+      const val = obj[keys[i]];
+      if (val && typeof val === 'object') {
+        count += stripAds(val, visited, depth + 1);
+      }
     }
     return count;
   }
@@ -143,7 +144,7 @@
   const origJson = Response.prototype.json;
   Response.prototype.json = async function (...args) {
     const data = await origJson.apply(this, args);
-    if (enabled && data && typeof data === 'object' && (data.adPlacements || data.playerAds || data.adSlots)) {
+    if (enabled && data && typeof data === 'object') {
       const stripped = stripAds(data);
       if (stripped > 0) notifyBlocked(stripped);
     }
@@ -157,7 +158,10 @@
       enabled &&
       typeof text === 'string' &&
       text.length > 200 &&
-      (text.includes('"adPlacements"') || text.includes('"playerAds"') || text.includes('"adSlots"'))
+      (text.includes('"adPlacements"') ||
+        text.includes('"playerAds"') ||
+        text.includes('"adSlots"') ||
+        text.includes('"adBreakParams"'))
     ) {
       const stripped = stripAds(parsed);
       if (stripped > 0) notifyBlocked(stripped);

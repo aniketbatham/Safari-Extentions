@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.5.2
+// @version      1.5.3
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -322,11 +322,11 @@
       'playerLegacyDesktopWatchAdsRenderer',
     ];
 
-    function stripYtAds(obj, visited = new WeakSet()) {
-      if (!obj || typeof obj !== 'object' || visited.has(obj)) return;
+    function stripYtAds(obj, visited = new WeakSet(), depth = 0) {
+      if (!obj || typeof obj !== 'object' || depth > 14 || visited.has(obj)) return;
       visited.add(obj);
       if (Array.isArray(obj)) {
-        for (let i = 0; i < obj.length; i++) stripYtAds(obj[i], visited);
+        for (let i = 0; i < obj.length; i++) stripYtAds(obj[i], visited, depth + 1);
         return;
       }
       for (const k of YT_AD_KEYS) {
@@ -336,8 +336,11 @@
           else { try { delete obj[k]; } catch {} }
         }
       }
-      if (obj.playerResponse) stripYtAds(obj.playerResponse, visited);
-      if (obj.response) stripYtAds(obj.response, visited);
+      const keys = Object.keys(obj);
+      for (let i = 0; i < keys.length; i++) {
+        const val = obj[keys[i]];
+        if (val && typeof val === 'object') stripYtAds(val, visited, depth + 1);
+      }
     }
 
     for (const prop of ['ytInitialPlayerResponse', 'ytInitialData']) {
@@ -377,14 +380,31 @@
     }
 
     const YT_CSS = [
-      '#masthead-ad, #player-ads, ytd-ad-slot-renderer,',
+      '#masthead-ad, #player-ads, ytd-ad-slot-renderer, ytd-companion-slot-renderer,',
+      'ytd-player-legacy-desktop-watch-ads-renderer, #companion,',
+      'yt-mealbar-promo-renderer, ytmusic-mealbar-promo-renderer,',
+      '#secondary-inner > :has(ytd-ad-slot-renderer),',
+      '#secondary-inner > :has(ad-badge-view-model),',
+      '#secondary-inner > :has(yt-ad-badge-view-model),',
+      '#secondary-inner > :has(feed-ad-metadata-view-model),',
+      'ytd-item-section-renderer:has(ytd-ad-slot-renderer),',
       'ytd-rich-item-renderer:has(ytd-ad-slot-renderer),',
+      'ytd-rich-item-renderer:has(ad-badge-view-model),',
+      'ytd-compact-video-renderer:has(ad-badge-view-model),',
+      'ad-badge-view-model, yt-ad-badge-view-model, feed-ad-metadata-view-model,',
       'ytd-reel-video-renderer:has(ytd-ad-slot-renderer),',
       'ytd-promoted-video-renderer, ytd-compact-promoted-video-renderer,',
       'ytd-banner-promo-renderer, ytd-display-ad-renderer,',
       'ytd-enforcement-message-view-model, tp-yt-paper-dialog:has(ytd-enforcement-message-view-model),',
       '.ytp-ad-module, .ytp-ad-overlay-container, .ytp-ad-player-overlay-layout {',
       '  display: none !important;',
+      '}',
+      '.html5-video-player.ad-showing video.html5-main-video,',
+      '.html5-video-player.ad-interrupting video.html5-main-video,',
+      '.html5-video-player.ad-showing .html5-video-container,',
+      '.html5-video-player.ad-interrupting .html5-video-container {',
+      '  opacity: 0 !important;',
+      '  visibility: hidden !important;',
       '}',
     ].join('\n');
     injectCss('teamx-us-yt', YT_CSS);
@@ -440,11 +460,24 @@
     };
     if (document.documentElement) startRootObs();
     else document.addEventListener('DOMContentLoaded', startRootObs, { once: true });
+    window.addEventListener('yt-navigate-start', checkYt);
     window.addEventListener('yt-navigate-finish', () => {
       playerObs?.disconnect();
       playerObs = null;
       checkYt();
     });
+    document.addEventListener('durationchange', (e) => {
+      if (e.target instanceof HTMLVideoElement) checkYt();
+    }, true);
+    document.addEventListener('play', (e) => {
+      if (e.target instanceof HTMLVideoElement) checkYt();
+    }, true);
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('.ytp-next-button, .ytp-prev-button, ytd-playlist-panel-video-renderer')) {
+        setTimeout(checkYt, 20);
+        setTimeout(checkYt, 80);
+      }
+    }, true);
   }
 
   // 3. Spotify Web Player Ad Blocker

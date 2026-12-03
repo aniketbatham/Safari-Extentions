@@ -1,7 +1,7 @@
 {
-  "adblockVersion": "1.5.2",
+  "adblockVersion": "1.5.3",
   "darkModeVersion": "1.1.0",
   "soundBoostVersion": "1.0.1",
   "downloadUrl": "https://github.com/aniketbatham/Safari-Extentions/raw/main/releases/TEAM-X-Safari-Extensions.zip",
-  "notes": "430+ stealth rules (third-party social/embed shields & safe YouTube CDN guard), redirect/popunder shield, and YouTube/Spotify blockers"
+  "notes": "Zero-flash YouTube Next-track ad guard, companion/sidebar Sponsored card removal, 431 Safari-validated rules & popunder shield"
 }
