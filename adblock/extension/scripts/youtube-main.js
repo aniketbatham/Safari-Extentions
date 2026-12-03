@@ -113,6 +113,7 @@
         if (
           reqUrl.includes('/youtubei/v1/player') ||
           reqUrl.includes('/youtubei/v1/next') ||
+          reqUrl.includes('/youtubei/v1/get_watch') ||
           reqUrl.includes('/youtubei/v1/browse') ||
           reqUrl.includes('/get_video_info')
         ) {
@@ -167,6 +168,31 @@
       if (stripped > 0) notifyBlocked(stripped);
     }
     return parsed;
+  };
+
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+    this.__teamxUrl = typeof url === 'string' ? url : '';
+    return origOpen.call(this, method, url, ...rest);
+  };
+  const origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function (...args) {
+    if (enabled && this.__teamxUrl && this.__teamxUrl.includes('/youtubei/v1/player/ad_break')) {
+      notifyBlocked(1);
+      try {
+        Object.defineProperty(this, 'status', { value: 200 });
+        Object.defineProperty(this, 'readyState', { value: 4 });
+        Object.defineProperty(this, 'responseText', { value: '{"adPlacements":[],"playerAds":[]}' });
+        Object.defineProperty(this, 'response', { value: '{"adPlacements":[],"playerAds":[]}' });
+        queueMicrotask(() => {
+          this.dispatchEvent(new Event('readystatechange'));
+          this.dispatchEvent(new Event('load'));
+          this.dispatchEvent(new Event('loadend'));
+        });
+        return;
+      } catch {}
+    }
+    return origSend.apply(this, args);
   };
 
   window.addEventListener('teamx-adblock-state', (event) => {

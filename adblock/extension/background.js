@@ -166,11 +166,54 @@
     });
   }
 
+  async function registerMainWorldScripts() {
+    if (!ext.scripting || !ext.scripting.registerContentScripts) return;
+    const scripts = [
+      {
+        id: 'teamx-anti-adblock-main',
+        matches: ['<all_urls>'],
+        js: ['scripts/anti-adblock-main.js'],
+        runAt: 'document_start',
+        world: 'MAIN',
+        allFrames: false,
+      },
+      {
+        id: 'teamx-youtube-main',
+        matches: ['*://*.youtube.com/*', '*://youtube.com/*'],
+        js: ['scripts/youtube-main.js'],
+        runAt: 'document_start',
+        world: 'MAIN',
+        allFrames: false,
+      },
+      {
+        id: 'teamx-spotify-main',
+        matches: ['*://open.spotify.com/*'],
+        js: ['scripts/spotify-main.js'],
+        runAt: 'document_start',
+        world: 'MAIN',
+        allFrames: false,
+      },
+    ];
+    try {
+      await ext.scripting.unregisterContentScripts({
+        ids: scripts.map((s) => s.id),
+      });
+    } catch {
+      // Not registered yet
+    }
+    try {
+      await ext.scripting.registerContentScripts(scripts);
+    } catch {
+      // Fallback remains active via tabs.onUpdated + isolated <script src>
+    }
+  }
+
   function loadAndSync() {
     ext.storage.local.get({ ...core.DEFAULT_SETTINGS, totalBlocked: 0 }, (stored) => {
       if (ext.runtime && ext.runtime.lastError) return;
       totalBlocked = Number(stored.totalBlocked) || 0;
       void syncNetRequestRules(stored);
+      void registerMainWorldScripts();
       void checkForRemoteUpdates(false);
     });
   }
