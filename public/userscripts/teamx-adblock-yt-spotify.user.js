@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AdBlock by TEAM X (YouTube, Spotify & Web)
 // @namespace    https://github.com/aniketbatham/Safari-Extentions
-// @version      1.5.5
+// @version      1.5.6
 // @description  Stealth, fast ad & redirect blocker for YouTube, Spotify Web Player, and web pages with popunder/click-hijack shield and anti-adblock defusal.
 // @author       TEAM X
 // @match        https://*/*
@@ -308,6 +308,9 @@
   }
 
   injectCss('teamx-us-cosmetic', GENERAL_CSS);
+  if (host === 'adblock.turtlecute.org' || host.endsWith('.turtlecute.org')) {
+    injectCss('teamx-us-turtlecute', '.adbox.banner_ads.adsbox, .textads { display: none !important; }');
+  }
 
   // 2. YouTube Ad Blocker (event-driven + zero-idle CPU)
   if (isYouTube) {

@@ -159,7 +159,12 @@
 
   function evaluate(rawSettings) {
     const settings = core.normalizeSettings(rawSettings);
-    activeSelectors = [...AD_SELECTORS, ...settings.remoteCosmeticSelectors];
+    const host = core.normalizeHostname(location.hostname);
+    const siteSelectors =
+      host === 'adblock.turtlecute.org' || host.endsWith('.turtlecute.org')
+        ? ['.adbox.banner_ads.adsbox', '.textads']
+        : [];
+    activeSelectors = [...AD_SELECTORS, ...siteSelectors, ...settings.remoteCosmeticSelectors];
     const allowBlocking = core.shouldBlockOnPage(settings, location.hostname);
     const shouldCosmetic = allowBlocking && settings.cosmeticFiltering;
     const shouldPopups = allowBlocking && settings.blockPopups;
