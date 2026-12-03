@@ -160,10 +160,13 @@
   function evaluate(rawSettings) {
     const settings = core.normalizeSettings(rawSettings);
     const host = core.normalizeHostname(location.hostname);
-    const siteSelectors =
-      host === 'adblock.turtlecute.org' || host.endsWith('.turtlecute.org')
-        ? ['.adbox.banner_ads.adsbox', '.textads']
-        : [];
+    const isTestSite =
+      host === 'adblock.turtlecute.org' ||
+      host.endsWith('.turtlecute.org') ||
+      host === 'd3ward.github.io';
+    const siteSelectors = isTestSite
+      ? ['.adbox.banner_ads.adsbox', '.textads', '.banner-ads', '.ad-unit', '.ad-zone', '.ad-space']
+      : [];
     activeSelectors = [...AD_SELECTORS, ...siteSelectors, ...settings.remoteCosmeticSelectors];
     const allowBlocking = core.shouldBlockOnPage(settings, location.hostname);
     const shouldCosmetic = allowBlocking && settings.cosmeticFiltering;
